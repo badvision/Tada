@@ -123,7 +123,8 @@ let banks = {}, dnbPats = null, style = 0, bpm = 120, running = false, oct = 0, 
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
 const effBpm = () => bpm * (0.5 + knobs[4] / 127);
 const held = new Set();
-const faders = new Array(8).fill(0), knobs = new Array(16).fill(64);
+const faders = new Array(8).fill(0), knobs = new Array(16).fill(0);
+knobs[3] = 64; knobs[4] = 64;  /* intensity mid, tempo at 1.0x = 120bpm */
 const T = { arp:0, rep:0, scale:0, chord:0, fx:0, rec:0 };
 const rr = {};
 
