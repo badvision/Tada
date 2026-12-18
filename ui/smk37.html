@@ -131,6 +131,11 @@ const rr = {};
 
 async function boot() {
   banks = await (await fetch('../model/banks.json', { cache: 'no-store' })).json();
+  for (const b of Object.values(banks)) {
+    if (!b || !b.mu) continue;
+    const mx = b.pat_mu ? Math.max(...b.pat_mu.flat()) : Math.max(...b.mu);
+    b._muScale = Math.min(3.5, 110 / Math.max(mx * 127, 1));
+  }
   dnbPats = await (await fetch('../model/dnb-patterns.json', { cache: 'no-store' })).json();
   env = await (await fetch('../model/phrase-envelope.json', { cache: 'no-store' })).json().catch(() => null);
   for (const v of ['kick','snare','chat','ohat','tom'])
@@ -464,7 +469,8 @@ function schedule() {
        } else {
          const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
          const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
-         acc = Math.min(127, muRow[idx] * 127 * 2.5) << 7;
+         const ms = bank._muScale || 1.6;
+         acc = Math.min(127, muRow[idx] * 127 * ms) << 7;
          for (let k = 0; k < 4; k++) acc += w[k] * vecRows[k][idx] * 127;
        }
        let sc = acc >> 7;
@@ -480,7 +486,8 @@ function schedule() {
          } else {
            const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
            const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
-           a2 = Math.min(127, muRow[s2] * 127 * 2.5) << 7; a3 = Math.min(127, muRow[s3] * 127 * 2.5) << 7;
+           const ms = bank._muScale || 1.6;
+           a2 = Math.min(127, muRow[s2] * 127 * ms) << 7; a3 = Math.min(127, muRow[s3] * 127 * ms) << 7;
            for (let k = 0; k < 4; k++) { a2 += w[k] * vecRows[k][s2] * 127; a3 += w[k] * vecRows[k][s3] * 127; }
          }
          sc = (a2 * (1 - rf) + a3 * rf) >> 7;
