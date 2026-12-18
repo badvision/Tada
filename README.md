@@ -22,8 +22,8 @@ An eigenrhythm auto-accompaniment engine, inspired by the 1980s Casio PT-series 
 | **Mouse** | Click keys/pads; hover + wheel over any knob/fader to nudge it |
 | **F1–F4** | Eigen-axis morphs of the active style (labels show what each axis is) |
 | **K1–K4** | Swing · ghost notes · fill probability · intensity |
-| **F5** | Fine tempo (±30%) |
 | **OCT − / +** | Keyboard octave |
+| **TEMPO ±** | Coarse tempo (the panel's transport buttons) |
 | **ARP / NOTE REPEAT / SCALE / CHORD** | Arpeggiate · repeat · diatonic snapping · full triads |
 | **PITCH / MOD wheels** | Spring-back; exposed as `pitch`/`mod` for future mapping |
 | **Wheels + LCD** | LCD shows style, chord, bpm and control values |
