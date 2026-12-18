@@ -133,8 +133,11 @@ async function boot() {
   banks = await (await fetch('../model/banks.json', { cache: 'no-store' })).json();
   for (const b of Object.values(banks)) {
     if (!b || !b.mu) continue;
-    const mx = b.pat_mu ? Math.max(...b.pat_mu.flat()) : Math.max(...b.mu);
-    b._muScale = Math.min(3.5, 110 / Math.max(mx * 127, 1));
+    const rows = b.pat_mu || [b.mu];
+    b._vScale = [0,1,2,3,4].map(v => {
+      const mx = Math.max(...rows.map(r => Math.max(...r.slice(v * 16, (v + 1) * 16))));
+      return mx > 0.05 ? Math.min(4.0, 105 / Math.max(mx * 127, 1)) : 1.5;
+    });
   }
   dnbPats = await (await fetch('../model/dnb-patterns.json', { cache: 'no-store' })).json();
   env = await (await fetch('../model/phrase-envelope.json', { cache: 'no-store' })).json().catch(() => null);
@@ -471,7 +474,7 @@ function schedule() {
        } else {
          const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
          const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
-         const ms = bank._muScale || 1.6;
+         const ms = bank._vScale ? bank._vScale[v] : 1.6;
          acc = Math.min(127, muRow[idx] * 127 * ms) << 7;
          for (let k = 0; k < 4; k++) acc += w[k] * vecRows[k][idx] * 127;
        }
@@ -488,7 +491,7 @@ function schedule() {
          } else {
            const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
            const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
-           const ms = bank._muScale || 1.6;
+           const ms = bank._vScale ? bank._vScale[v] : 1.6;
            a2 = Math.min(127, muRow[s2] * 127 * ms) << 7; a3 = Math.min(127, muRow[s3] * 127 * ms) << 7;
            for (let k = 0; k < 4; k++) { a2 += w[k] * vecRows[k][s2] * 127; a3 += w[k] * vecRows[k][s3] * 127; }
          }
@@ -497,7 +500,7 @@ function schedule() {
       if (step >= 12) sc += rg;
       if (v === 3) sc += (env && env.lift_by_bar ? env.lift_by_bar[patBar] / Math.max(...env.lift_by_bar) * 8 : 0) + seqPat * 4;
       scores[v] = Math.max(0, Math.min(127, sc));
-      const vMin = v === 0 ? Math.max(gMin, 68) : gMin;
+      const vMin = v === 0 ? Math.max(gMin, 42) : gMin;
       if (scores[v] >= 95 || (scores[v] >= vMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
      }
     accompStep(STYLES[style], step, bar % 16, scores, gMin, stepDur, iv, t);
