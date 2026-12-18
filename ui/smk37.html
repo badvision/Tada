@@ -188,7 +188,7 @@ function lcd() {
   const dots = Array.from({length: 16}, (_, i) => i === step ? '●' : '·').join('');
   const lines = lcdPage === 0
     ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 26], [Math.round(effBpm()) + 'bpm', 26],
-       ['G' + (((bar % 16) >> 2) + 1) + '/4 B' + (bar % 4 + 1) + '/4 ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
+       ['P' + (((bar % 16) >> 2) + 1) + '/4 B' + (bar % 4 + 1) + '/4 ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
     : [['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 26], ['OCT ' + (oct >= 0 ? '+' : '') + oct, 26], ['PATCH ' + patchOff, 26], ['FX ' + T.fx + ' ARP ' + T.arp, 26]];
   lines.forEach(([t, f], i) => { g.font = f + 'px monospace'; g.fillText(t, 8, 36 + i * 44); });
 }
