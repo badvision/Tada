@@ -67,31 +67,28 @@ def collect_files():
     egmd_info = {r['midi_filename']: r for r in csv.DictReader(open(egmd_root / 'e-gmd-v1.0.0.csv'))}
 
     by = defaultdict(list)
-    for p in sorted(gmd_root.rglob('*.mid')):
-        row = gmd_info[str(p.relative_to(gmd_root))]
-        g = row['style'].split('/')[0]
-        bpm = float(row['bpm'])
-        if g in ('pop', 'rock', 'blues'):
-            by[g].append(p)
-        if bpm <= 95:
-            by['ballad'].append(p)
-        if 130 <= bpm <= 160:
-            by['breakbeat'].append(p)
-        if bpm >= 160:
-            by['dnb'].append(p)
+    for root, info, glob_pat in ((gmd_root, gmd_info, '*.mid'), (egmd_root, egmd_info, '*.midi')):
+        for p in sorted(root.rglob(glob_pat)):
+            row = info[str(p.relative_to(root))]
+            g = row['style'].split('/')[0]
+            bpm = float(row['bpm'])
+            if g in ('pop', 'rock', 'blues'):
+                by[g].append(p)
+            if bpm <= 95:
+                by['ballad'].append(p)
+            if g in ('funk', 'soul', 'hiphop') or (g == 'dance' and 120 <= bpm <= 160):
+                by['breakbeat'].append(p)
+            if (g in ('funk', 'dance', 'hiphop') and bpm >= 140) or bpm >= 165:
+                by['dnb'].append(p)
 
-    for p in sorted(egmd_root.rglob('*.midi')):
-        row = egmd_info[str(p.relative_to(egmd_root))]
-        g = row['style'].split('/')[0]
-        bpm = float(row['bpm'])
-        if g in ('pop', 'rock', 'blues'):
-            by[g].append(p)
-        if bpm <= 95:
-            by['ballad'].append(p)
-        if 130 <= bpm <= 160:
-            by['breakbeat'].append(p)
-        if bpm >= 160:
-            by['dnb'].append(p)
+    lakh = Path('data/lakh/clean_midi')
+    for artist in ('James Brown', 'Rick James', 'Fatboy Slim', 'The Prodigy'):
+        d = lakh / artist
+        if d.exists():
+            for p in sorted(d.glob('*.mid')):
+                by['breakbeat'].insert(0, p)
+                if artist == 'The Prodigy':
+                    by['dnb'].insert(0, p)
     return by
 
 def main():
