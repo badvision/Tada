@@ -121,7 +121,8 @@ const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], d
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
 let banks = {}, dnbPats = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
-const effBpm = () => bpm * (0.5 + knobs[4] / 127);
+const STYLE_BPM = { pop: 118, rock: 126, blues: 96, ballad: 72, breakbeat: 140, dnb: 174 };
+const effBpm = () => (STYLE_BPM[STYLES[style]] || bpm) * (0.5 + knobs[4] / 127);
 const held = new Set();
 const faders = new Array(8).fill(64), knobs = new Array(16).fill(0);  /* faders centred = fitted groove */
 knobs[3] = 64; knobs[4] = 64;  /* intensity mid, tempo at 1.0x = 120bpm */
