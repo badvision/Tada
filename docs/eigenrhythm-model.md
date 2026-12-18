@@ -101,20 +101,20 @@ rolling/liquid (kick 1,7 + 16th tops), jump-up (off-beat hats), halftime
 F1–F4 morph the first four deltas; K8 selects the base pattern; K6 rolls the
 bar around the 4-ring lattice; K7 adds radial snare/tom energy in ring 3.
 
-## Two-level structure (2026-12-18)
+## Canonical Rhythm Structure: Beat → Bar → Pattern → Sequence (2026-12-18)
 
-A bar (16 steps) is the *local* level: the fitted groove repeats every bar.
-The *global* level is a 16-bar phrase = 4 groups of 4 bars. Phrase position
-p = bar % 16 drives: fills at p == 15 (phrase end, plus half-probability at
-p % 8 == 7), open-hat lift +6/group in later groups, and accompStep's bar
-parity/turnaround logic now reads p, so bass pick-ups and chord comping vary
-across the four groups instead of every bar identically. LCD shows B<p+1>/16.
+- **Beat**: 1 quarter note = 4 sixteenth-note steps.
+- **Bar (Measure)**: 4 beats = 16 steps (`01..16`).
+- **Pattern**: 4 bars (`Pat 1/4 .. 4/4`) = 16 beats = 64 steps. `tools/eigenrhythms_4bar.py` fits 320-dim SVD (`pat_mu[4][80]`, `pat_vecs[6][4][80]`) over contiguous 4-bar patterns.
+- **Sequence**: 4 patterns (`seqPat = (bar >> 2) % 4`) = 16 bars = 64 beats = 256 steps, overlaid on top of the 4-bar pattern cycle (sequence-level open-hat lift + sequence-end turnaround weight).
+- LCD displays `Pat <1..4>/4 Beat <1..4>/4 <01..16>/16` with a 4×4 beat-grouped dot strip, synced to audio playback.
 
-## Theory-aware phrase corpus (2026-12-18)
+## Theory-aware 4-bar pattern corpus (2026-12-18)
 
-Lakh MIDI clean (CC BY 4.0, shallow clone at data/lakh) supplies song-length
-files with real harmony. tools/phrase_corpus.py groups bars into phrases at
-cadences (V->I, iv->I, VII->I bass root motion at bar boundaries), snapped to
-multiples of 4, and emits model/phrase-envelope.json: fill probability by
-phrase position and open-hat lift by group. The UI consumes it (fill prob and
-group lift) with the parametric constants as fallback when absent.
+Lakh MIDI clean (CC BY 4.0, shallow clone at `data/lakh`) supplies song-length
+files with real harmony. `tools/phrase_corpus.py` anchors bars to harmonic
+cadences (`V->I`, `iv->I`, `VII->I` bass root motion at bar boundaries) and
+measures turnaround fills (beat-4 toms + off-beat snares) and open-hat lift
+across the 4 bars of a pattern (`fill_by_bar[0..3]`, `lift_by_bar[0..3]`) in
+`model/phrase-envelope.json`. The UI overlays this 4-bar envelope with the
+4-pattern sequence index `seqPat`.
