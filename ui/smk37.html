@@ -184,10 +184,12 @@ function lcd() {
   g.fillStyle = '#7fe08a'; g.font = '26px monospace';
   const pat = STYLES[style] === 'dnb' && dnbPats ? ' ' + dnbPats.names[Math.round(knobs[7] / 127 * (dnbPats.names.length - 1))] : '';
   const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + pat + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
+  const dots = Array.from({length: 16}, (_, i) => i === step ? '●' : '·').join('');
   const lines = lcdPage === 0
-    ? [(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, Math.round(effBpm()) + 'bpm', 'F:' + faders.slice(0,4).join(','), 'K:' + knobs.slice(0,4).join(',')]
-    : ['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 'OCT ' + (oct >= 0 ? '+' : '') + oct, 'PATCH ' + patchOff, 'FX ' + T.fx + ' ARP ' + T.arp];
-  lines.forEach((t, i) => g.fillText(t, 8, 40 + i * 52));
+    ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 26], [Math.round(effBpm()) + 'bpm', 26],
+       ['B' + (bar + 1) + ' ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
+    : [['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 26], ['OCT ' + (oct >= 0 ? '+' : '') + oct, 26], ['PATCH ' + patchOff, 26], ['FX ' + T.fx + ' ARP ' + T.arp, 26]];
+  lines.forEach(([t, f], i) => { g.font = f + 'px monospace'; g.fillText(t, 8, 36 + i * 44); });
 }
 function wheel(el, i, kind) {
   el.addEventListener('wheel', e => { e.preventDefault();
@@ -476,6 +478,7 @@ function schedule() {
     step = (step + 1) % 16;
     if (step === 0) bar++;
     nextT += stepDur;
+    lcd();
   }
   timer = setTimeout(schedule, 25);
 }
