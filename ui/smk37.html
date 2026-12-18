@@ -467,10 +467,9 @@ function schedule() {
        const idx = v * 16 + step;
        let acc;
        if (STYLES[style] === 'dnb' && dnbPats) {
-         const bi = Math.round(knobs[7] / 127 * (dnbPats.names.length - 1));
          const base = dnbPats.base, dnames = ['shuffle', 'rolling', 'jump-up', 'halftime'];
          acc = base[v][step] << 7;
-         for (let k = 0; k < 4; k++) { const d = dnbPats.deltas[dnames[k]]; acc += w[k] * d[v][step] * 127; }
+         for (let k = 0; k < 4; k++) { const d = dnbPats.deltas[dnames[k]]; acc += (faders[k] - 64) * 2 * d[v][step]; }
        } else {
          const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
          const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
@@ -483,11 +482,10 @@ function schedule() {
          const s2 = v * 16 + rollIdx(step), s3 = v * 16 + rollIdx(step + 1);
          let a2 = acc, a3 = acc;
          if (STYLES[style] === 'dnb' && dnbPats) {
-           const bi = Math.round(knobs[7] / 127 * (dnbPats.names.length - 1));
            const base = dnbPats.base, dnames = ['shuffle', 'rolling', 'jump-up', 'halftime'];
            a2 = base[v][rollIdx(step)] << 7; a3 = base[v][rollIdx(step + 1)] << 7;
            for (let k = 0; k < 4; k++) { const d = dnbPats.deltas[dnames[k]];
-             a2 += w[k] * d[v][rollIdx(step)] * 127; a3 += w[k] * d[v][rollIdx(step + 1)] * 127; }
+             a2 += (faders[k] - 64) * 2 * d[v][rollIdx(step)]; a3 += (faders[k] - 64) * 2 * d[v][rollIdx(step + 1)]; }
          } else {
            const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
            const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
