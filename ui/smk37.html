@@ -58,7 +58,7 @@
 </style>
 </head>
 <body>
-<h1>Tada — SMK-37 style explorer · build 2026-12-18n</h1>
+<h1>Tada — SMK-37 style explorer · build 2026-12-18o</h1>
 <div id="chassis">
   <div id="top">
     <div>
@@ -111,7 +111,7 @@ const AXIS_NAMES = {
   dnb: ['backbeat+OH', 'tom fills', 'kick syncop', '16th hats'],
 };
 const PAD_VOICES = ['kick','snare','chat','ohat','tom','rim','clap','crash','ride','shaker','bongo','conga','kick','snare','chat','ohat'];
-const KNOB_NAMES = ['swing','ghost','fill','intensity','','','',''];
+const KNOB_NAMES = ['swing','ghost','fill','intensity','tempo','','',''];
 const KEYMAP = { z:36, x:38, c:40, v:41, b:43, n:45, m:47, ',':48, '.':50,
                  q:48,w:50,e:52,r:53,t:55,y:57,u:59,i:60,o:62,p:64 };
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
@@ -402,7 +402,8 @@ function schedule() {
   const bank = banks[STYLES[style]];
   const w = weights();
   const VOICES = ['kick','snare','chat','ohat','tom'];
-  const stepDur = 60 / bpm / 4;
+  const effBpm = bpm * (1 + (knobs[4] - 64) / 127 * 0.3);
+  const stepDur = 60 / effBpm / 4;
   const sw = knobs[0] / 127 * 0.5;
   const gMin = Math.round(60 - knobs[1] / 127 * 55);
   const iv = (knobs[3] + 64) / 128;

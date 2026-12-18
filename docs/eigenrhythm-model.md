@@ -51,7 +51,7 @@ dnb/breakbeat are tempo-defined (no genre labels exist in GMD/E-GMD); label-qual
 | Control | CC (chad37) | DOF | Range |
 |---|---|---|---|
 | F1–F4 | 20–23 | eigen-axes e1–e4 of active bank | 64 = 0; ±1 in Q1.7 |
-| — | — | tempo via transport TEMPO ± buttons (no 5th fader on the panel) | — |
+| K5 | knob 4 | fine tempo ±30% around transport bpm | bipolar |
 | F6 | 25 | style/variation blend (crossfade bank↔variation pattern) | 0–1 |
 | F7 | 26 | swing/humanize: morph T channel, ghost-zone width | 0–1 |
 | F8 | 27 | 5th axis e5 or fill propensity | ±1 / 0–1 |
@@ -72,7 +72,7 @@ single fill-in button (re-press playing style), 20-step tempo, chord+bass+drums 
 Tada keeps: chord latch semantics, style-as-bank, fill-on-retrigger, synchro-start.
 Modernizes: bar-synced morph between banks (F6) instead of hard style switch; probabilistic
 ghost zone (45 ≤ score < 95) from the guide; micro-timing morph (F7); per-layer mutes;
-continuous tempo (transport TEMPO ±) + tap; chord-inversion voicing with bass following; fills auto-triggered
+fine tempo on knob K5 (±30%) + transport TEMPO ±; chord-inversion voicing with bass following; fills auto-triggered
 at bars 4/8 with density/syncopation offsets; registration memory per song slot.
 
 Reconstruction per 16th step (guide §4, Q8.7):
