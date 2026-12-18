@@ -185,12 +185,20 @@ function lcd() {
   g.fillStyle = '#7fe08a'; g.font = '26px monospace';
   const pat = STYLES[style] === 'dnb' && dnbPats ? ' ' + dnbPats.names[Math.round(knobs[7] / 127 * (dnbPats.names.length - 1))] : '';
   const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + pat + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
-  const dots = Array.from({length: 16}, (_, i) => i === step ? '●' : '·').join('');
+  const dots = [0,1,2,3].map(q => Array.from({length: 4}, (_, j) => (q * 4 + j) === uiStep ? '●' : '·').join('')).join(' ');
+  const pIdx = ((uiBar % 16) >> 2) + 1, bIdx = (uiBar % 4) + 1, qIdx = (uiStep >> 2) + 1, sIdx = String(uiStep + 1).padStart(2, '0');
   const lines = lcdPage === 0
-    ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 26], [Math.round(effBpm()) + 'bpm', 26],
-       ['P' + (((bar % 16) >> 2) + 1) + '/4 B' + (bar % 4 + 1) + '/4 ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
-    : [['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 26], ['OCT ' + (oct >= 0 ? '+' : '') + oct, 26], ['PATCH ' + patchOff, 26], ['FX ' + T.fx + ' ARP ' + T.arp, 26]];
-  lines.forEach(([t, f], i) => { g.font = f + 'px monospace'; g.fillText(t, 8, 36 + i * 44); });
+    ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 24, 32],
+       [Math.round(effBpm()) + 'bpm', 24, 66],
+       ['P' + pIdx + '/4 B' + bIdx + '/4 Q' + qIdx + '/4 S' + sIdx + '/16', 14, 96],
+       [dots, 15, 118],
+       ['F:' + faders.slice(0,4).join(','), 24, 166],
+       ['K:' + knobs.slice(0,4).join(','), 24, 210]]
+    : [['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 26, 36],
+       ['OCT ' + (oct >= 0 ? '+' : '') + oct, 26, 80],
+       ['PATCH ' + patchOff, 26, 124],
+       ['FX ' + T.fx + ' ARP ' + T.arp, 26, 168]];
+  lines.forEach(([t, f, y]) => { g.font = f + 'px monospace'; g.fillText(t, 8, y); });
 }
 function wheel(el, i, kind) {
   el.addEventListener('wheel', e => { e.preventDefault();
@@ -349,7 +357,7 @@ async function hit(v, vel, when) {
 }
 
 /* --- sequencer --- */
-let step = 0, bar = 0, nextT = 0, timer = null;
+let step = 0, bar = 0, uiStep = 0, uiBar = 0, nextT = 0, timer = null;
 function chordVoicing(root, qual, inv, add9) {
   const base = chordNotes(root, qual).slice();
   for (let i = 0; i < (inv % base.length); i++) base.push(base.shift() + 12);
@@ -479,17 +487,18 @@ function schedule() {
     accompStep(STYLES[style], step, p, scores, gMin, stepDur, iv, t);
     const fProb = env ? env.fill_by_pos[p] / Math.max(...env.fill_by_pos) : (p === 15 || p % 8 === 7 ? 0.7 : 0.15);
     if (step === 15 && Math.random() < knobs[2] / 127 * fProb) hit('tom', 100 * iv, nextT + stepDur / 2);
+    const curStep = step, curBar = bar, delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
+    setTimeout(() => { if (!running) return; uiStep = curStep; uiBar = curBar; lcd(); }, delayMs);
     step = (step + 1) % 16;
     if (step === 0) bar++;
     nextT += stepDur;
-    lcd();
   }
   timer = setTimeout(schedule, 25);
 }
 function transport() {
   running = !running;
   document.getElementById('b_play').classList.toggle('on', running);
-  if (running) { ctx.resume(); nextT = ctx.currentTime + 0.05; step = 0; bar = 0; schedule(); }
+  if (running) { ctx.resume(); nextT = ctx.currentTime + 0.05; step = 0; bar = 0; uiStep = 0; uiBar = 0; schedule(); }
   else { pendingChord = null; clearTimeout(timer); }
   lcd();
 }
