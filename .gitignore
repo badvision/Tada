@@ -1,0 +1,11 @@
+# fitted corpora (re-download per docs/eigenrhythm-model.md §1)
+data/
+# PANNs weights + venv (regenerate: see AGENTS.md)
+model/panns/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# raw archives
+data/*.tar.gz
+data/*.zip

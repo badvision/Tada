@@ -1,0 +1,1130 @@
+[
+ {
+  "note": 35,
+  "voice": "kick",
+  "n": 5,
+  "samples": [
+   {
+    "file": "035_kick/035_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/AnalogKick_03_BB1_07.wav",
+    "dur_ms": 196,
+    "peak": 0.721,
+    "rms": 0.101,
+    "genre": "electronic"
+   },
+   {
+    "file": "035_kick/035_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Flight_Glitch_Kick_TD.wav",
+    "dur_ms": 113,
+    "peak": 0.713,
+    "rms": 0.102,
+    "genre": "electronic"
+   },
+   {
+    "file": "035_kick/035_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick05_JH.wav",
+    "dur_ms": 159,
+    "peak": 0.98,
+    "rms": 0.48,
+    "genre": "electronic"
+   },
+   {
+    "file": "035_kick/035_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick07_JH.wav",
+    "dur_ms": 135,
+    "peak": 0.972,
+    "rms": 0.405,
+    "genre": "electronic"
+   },
+   {
+    "file": "035_kick/035_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick10_JH.wav",
+    "dur_ms": 135,
+    "peak": 0.989,
+    "rms": 0.517,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 36,
+  "voice": "kick",
+  "n": 5,
+  "samples": [
+   {
+    "file": "036_kick/036_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/AnalogKick_03_BB1_07.wav",
+    "dur_ms": 196,
+    "peak": 0.721,
+    "rms": 0.101,
+    "genre": "electronic"
+   },
+   {
+    "file": "036_kick/036_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Flight_Glitch_Kick_TD.wav",
+    "dur_ms": 113,
+    "peak": 0.713,
+    "rms": 0.102,
+    "genre": "electronic"
+   },
+   {
+    "file": "036_kick/036_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick05_JH.wav",
+    "dur_ms": 159,
+    "peak": 0.98,
+    "rms": 0.48,
+    "genre": "electronic"
+   },
+   {
+    "file": "036_kick/036_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick07_JH.wav",
+    "dur_ms": 135,
+    "peak": 0.972,
+    "rms": 0.405,
+    "genre": "electronic"
+   },
+   {
+    "file": "036_kick/036_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Kick/Extra Short/Kick10_JH.wav",
+    "dur_ms": 135,
+    "peak": 0.989,
+    "rms": 0.517,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 37,
+  "voice": "rim",
+  "n": 5,
+  "samples": [
+   {
+    "file": "037_rim/037_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Rim/Kirei_Downbeat_RimShot_TD.wav",
+    "dur_ms": 365,
+    "peak": 0.987,
+    "rms": 0.072,
+    "genre": "electronic"
+   },
+   {
+    "file": "037_rim/037_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Rim/MS_RimShot_TD.wav",
+    "dur_ms": 301,
+    "peak": 0.978,
+    "rms": 0.074,
+    "genre": "electronic"
+   },
+   {
+    "file": "037_rim/037_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Rim/Perc_Rimsnare_FSV.wav",
+    "dur_ms": 300,
+    "peak": 0.724,
+    "rms": 0.044,
+    "genre": "electronic"
+   },
+   {
+    "file": "037_rim/037_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Rim/Percussion01_MelodicHouse.wav",
+    "dur_ms": 480,
+    "peak": 0.968,
+    "rms": 0.05,
+    "genre": "electronic"
+   },
+   {
+    "file": "037_rim/037_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Rim/Percussion06_MelodicHouse.wav",
+    "dur_ms": 104,
+    "peak": 0.973,
+    "rms": 0.066,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 38,
+  "voice": "snare",
+  "n": 5,
+  "samples": [
+   {
+    "file": "038_snare/038_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Drill_Snare_01_DDnT.wav",
+    "dur_ms": 98,
+    "peak": 0.922,
+    "rms": 0.226,
+    "genre": "electronic"
+   },
+   {
+    "file": "038_snare/038_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Flight_Glitch_SD_TD.wav",
+    "dur_ms": 108,
+    "peak": 0.731,
+    "rms": 0.108,
+    "genre": "electronic"
+   },
+   {
+    "file": "038_snare/038_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/HiHat05_JH.wav",
+    "dur_ms": 130,
+    "peak": 0.935,
+    "rms": 0.175,
+    "genre": "electronic"
+   },
+   {
+    "file": "038_snare/038_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Kirei_Downbeat_SD_TD.wav",
+    "dur_ms": 168,
+    "peak": 0.974,
+    "rms": 0.136,
+    "genre": "electronic"
+   },
+   {
+    "file": "038_snare/038_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Skyline_Glitch_Snare_TD.wav",
+    "dur_ms": 31,
+    "peak": 0.991,
+    "rms": 0.174,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 39,
+  "voice": "clap",
+  "n": 5,
+  "samples": [
+   {
+    "file": "039_clap/039_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap01_JH.wav",
+    "dur_ms": 105,
+    "peak": 0.526,
+    "rms": 0.073,
+    "genre": "electronic"
+   },
+   {
+    "file": "039_clap/039_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap02_JH.wav",
+    "dur_ms": 122,
+    "peak": 0.502,
+    "rms": 0.065,
+    "genre": "electronic"
+   },
+   {
+    "file": "039_clap/039_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap03_MelodicHouse.wav",
+    "dur_ms": 226,
+    "peak": 0.788,
+    "rms": 0.105,
+    "genre": "electronic"
+   },
+   {
+    "file": "039_clap/039_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap04_JH.wav",
+    "dur_ms": 112,
+    "peak": 0.792,
+    "rms": 0.099,
+    "genre": "electronic"
+   },
+   {
+    "file": "039_clap/039_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap08_MelodicHouse.wav",
+    "dur_ms": 548,
+    "peak": 0.973,
+    "rms": 0.113,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 40,
+  "voice": "snare",
+  "n": 5,
+  "samples": [
+   {
+    "file": "040_snare/040_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Drill_Snare_01_DDnT.wav",
+    "dur_ms": 98,
+    "peak": 0.922,
+    "rms": 0.226,
+    "genre": "electronic"
+   },
+   {
+    "file": "040_snare/040_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Flight_Glitch_SD_TD.wav",
+    "dur_ms": 108,
+    "peak": 0.731,
+    "rms": 0.108,
+    "genre": "electronic"
+   },
+   {
+    "file": "040_snare/040_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/HiHat05_JH.wav",
+    "dur_ms": 130,
+    "peak": 0.935,
+    "rms": 0.175,
+    "genre": "electronic"
+   },
+   {
+    "file": "040_snare/040_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Kirei_Downbeat_SD_TD.wav",
+    "dur_ms": 168,
+    "peak": 0.974,
+    "rms": 0.136,
+    "genre": "electronic"
+   },
+   {
+    "file": "040_snare/040_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Skyline_Glitch_Snare_TD.wav",
+    "dur_ms": 31,
+    "peak": 0.991,
+    "rms": 0.174,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 41,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "041_tom/041_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "041_tom/041_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "041_tom/041_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "041_tom/041_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "041_tom/041_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 42,
+  "voice": "chat",
+  "n": 5,
+  "samples": [
+   {
+    "file": "042_chat/042_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/AnalogHiHat_02_BB1_07.wav",
+    "dur_ms": 118,
+    "peak": 0.525,
+    "rms": 0.068,
+    "genre": "electronic"
+   },
+   {
+    "file": "042_chat/042_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Closed_High_Hat04_MelodicHouse.wav",
+    "dur_ms": 123,
+    "peak": 0.963,
+    "rms": 0.112,
+    "genre": "electronic"
+   },
+   {
+    "file": "042_chat/042_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Drill_Hat_02_DDnT.wav",
+    "dur_ms": 41,
+    "peak": 0.993,
+    "rms": 0.226,
+    "genre": "electronic"
+   },
+   {
+    "file": "042_chat/042_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Flight_Glitch_BuzzHH_TD.wav",
+    "dur_ms": 113,
+    "peak": 0.508,
+    "rms": 0.053,
+    "genre": "electronic"
+   },
+   {
+    "file": "042_chat/042_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Hat_1_04_JCO.wav",
+    "dur_ms": 156,
+    "peak": 0.92,
+    "rms": 0.091,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 43,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "043_tom/043_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "043_tom/043_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "043_tom/043_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "043_tom/043_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "043_tom/043_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 44,
+  "voice": "chat",
+  "n": 5,
+  "samples": [
+   {
+    "file": "044_chat/044_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/AnalogHiHat_02_BB1_07.wav",
+    "dur_ms": 118,
+    "peak": 0.525,
+    "rms": 0.068,
+    "genre": "electronic"
+   },
+   {
+    "file": "044_chat/044_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Closed_High_Hat04_MelodicHouse.wav",
+    "dur_ms": 123,
+    "peak": 0.963,
+    "rms": 0.112,
+    "genre": "electronic"
+   },
+   {
+    "file": "044_chat/044_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Drill_Hat_02_DDnT.wav",
+    "dur_ms": 41,
+    "peak": 0.993,
+    "rms": 0.226,
+    "genre": "electronic"
+   },
+   {
+    "file": "044_chat/044_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Flight_Glitch_BuzzHH_TD.wav",
+    "dur_ms": 113,
+    "peak": 0.508,
+    "rms": 0.053,
+    "genre": "electronic"
+   },
+   {
+    "file": "044_chat/044_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Extra Short/Hat_1_04_JCO.wav",
+    "dur_ms": 156,
+    "peak": 0.92,
+    "rms": 0.091,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 45,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "045_tom/045_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "045_tom/045_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "045_tom/045_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "045_tom/045_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "045_tom/045_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 46,
+  "voice": "ohat",
+  "n": 5,
+  "samples": [
+   {
+    "file": "046_ohat/046_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Long/Closed_High_Hat09_MelodicHouse.wav",
+    "dur_ms": 820,
+    "peak": 0.752,
+    "rms": 0.032,
+    "genre": "electronic"
+   },
+   {
+    "file": "046_ohat/046_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Long/Hat_2_03_JCO.wav",
+    "dur_ms": 1311,
+    "peak": 0.735,
+    "rms": 0.042,
+    "genre": "electronic"
+   },
+   {
+    "file": "046_ohat/046_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Long/Open_Close_Hat_03_JCO.wav",
+    "dur_ms": 1311,
+    "peak": 0.863,
+    "rms": 0.049,
+    "genre": "breakbeat"
+   },
+   {
+    "file": "046_ohat/046_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Long/Percussion11_MelodicHouse.wav",
+    "dur_ms": 937,
+    "peak": 0.881,
+    "rms": 0.039,
+    "genre": "electronic"
+   },
+   {
+    "file": "046_ohat/046_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/HiHat/Medium/Drill_OpenHat_05_C_DDnT.wav",
+    "dur_ms": 639,
+    "peak": 0.856,
+    "rms": 0.103,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 47,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "047_tom/047_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "047_tom/047_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "047_tom/047_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "047_tom/047_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "047_tom/047_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 48,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "048_tom/048_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "048_tom/048_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "048_tom/048_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "048_tom/048_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "048_tom/048_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 49,
+  "voice": "crash",
+  "n": 5,
+  "samples": [
+   {
+    "file": "049_crash/049_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 01_TH1.wav",
+    "dur_ms": 3797,
+    "peak": 0.901,
+    "rms": 0.193,
+    "genre": "rock"
+   },
+   {
+    "file": "049_crash/049_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 02_TH1.wav",
+    "dur_ms": 1846,
+    "peak": 0.958,
+    "rms": 0.091,
+    "genre": "breakbeat"
+   },
+   {
+    "file": "049_crash/049_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 1_THP.wav",
+    "dur_ms": 3840,
+    "peak": 0.965,
+    "rms": 0.077,
+    "genre": "electronic"
+   },
+   {
+    "file": "049_crash/049_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 2_THP.wav",
+    "dur_ms": 3840,
+    "peak": 0.709,
+    "rms": 0.075,
+    "genre": "electronic"
+   },
+   {
+    "file": "049_crash/049_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash02_MelodicHouse.wav",
+    "dur_ms": 4000,
+    "peak": 0.862,
+    "rms": 0.059,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 50,
+  "voice": "tom",
+  "n": 5,
+  "samples": [
+   {
+    "file": "050_tom/050_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion08_MelodicHouse.wav",
+    "dur_ms": 168,
+    "peak": 0.961,
+    "rms": 0.324,
+    "genre": "electronic"
+   },
+   {
+    "file": "050_tom/050_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion09_MelodicHouse.wav",
+    "dur_ms": 520,
+    "peak": 0.907,
+    "rms": 0.118,
+    "genre": "electronic"
+   },
+   {
+    "file": "050_tom/050_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion10_MelodicHouse.wav",
+    "dur_ms": 492,
+    "peak": 0.956,
+    "rms": 0.261,
+    "genre": "electronic"
+   },
+   {
+    "file": "050_tom/050_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion17_MelodicHouse.wav",
+    "dur_ms": 534,
+    "peak": 0.973,
+    "rms": 0.227,
+    "genre": "electronic"
+   },
+   {
+    "file": "050_tom/050_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Tom/Percussion19_MelodicHouse.wav",
+    "dur_ms": 141,
+    "peak": 0.931,
+    "rms": 0.259,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 51,
+  "voice": "ride",
+  "n": 5,
+  "samples": [
+   {
+    "file": "051_ride/051_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Kirei_Downbeat_Ride_TD.wav",
+    "dur_ms": 639,
+    "peak": 0.753,
+    "rms": 0.091,
+    "genre": "pop"
+   },
+   {
+    "file": "051_ride/051_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride01_MelodicHouse.wav",
+    "dur_ms": 260,
+    "peak": 0.77,
+    "rms": 0.088,
+    "genre": "electronic"
+   },
+   {
+    "file": "051_ride/051_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride04_MelodicHouse.wav",
+    "dur_ms": 890,
+    "peak": 0.949,
+    "rms": 0.076,
+    "genre": "electronic"
+   },
+   {
+    "file": "051_ride/051_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride05_MelodicHouse.wav",
+    "dur_ms": 1305,
+    "peak": 0.96,
+    "rms": 0.058,
+    "genre": "breakbeat"
+   },
+   {
+    "file": "051_ride/051_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride06_MelodicHouse.wav",
+    "dur_ms": 926,
+    "peak": 0.9,
+    "rms": 0.116,
+    "genre": "breakbeat"
+   }
+  ]
+ },
+ {
+  "note": 54,
+  "voice": "shaker",
+  "n": 5,
+  "samples": [
+   {
+    "file": "054_shaker/054_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/LoFi_Shaker03_SLV.wav",
+    "dur_ms": 318,
+    "peak": 0.956,
+    "rms": 0.123,
+    "genre": "electronic"
+   },
+   {
+    "file": "054_shaker/054_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/MS_Shaker_TD.wav",
+    "dur_ms": 67,
+    "peak": 0.94,
+    "rms": 0.164,
+    "genre": "electronic"
+   },
+   {
+    "file": "054_shaker/054_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker05_SLV.wav",
+    "dur_ms": 148,
+    "peak": 0.431,
+    "rms": 0.046,
+    "genre": "electronic"
+   },
+   {
+    "file": "054_shaker/054_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker10_LoFi.wav",
+    "dur_ms": 233,
+    "peak": 0.769,
+    "rms": 0.076,
+    "genre": "electronic"
+   },
+   {
+    "file": "054_shaker/054_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker1_LoFi.wav",
+    "dur_ms": 360,
+    "peak": 0.711,
+    "rms": 0.037,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 57,
+  "voice": "crash",
+  "n": 5,
+  "samples": [
+   {
+    "file": "057_crash/057_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 01_TH1.wav",
+    "dur_ms": 3797,
+    "peak": 0.901,
+    "rms": 0.193,
+    "genre": "rock"
+   },
+   {
+    "file": "057_crash/057_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 02_TH1.wav",
+    "dur_ms": 1846,
+    "peak": 0.958,
+    "rms": 0.091,
+    "genre": "breakbeat"
+   },
+   {
+    "file": "057_crash/057_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 1_THP.wav",
+    "dur_ms": 3840,
+    "peak": 0.965,
+    "rms": 0.077,
+    "genre": "electronic"
+   },
+   {
+    "file": "057_crash/057_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash 2_THP.wav",
+    "dur_ms": 3840,
+    "peak": 0.709,
+    "rms": 0.075,
+    "genre": "electronic"
+   },
+   {
+    "file": "057_crash/057_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Cymbals and Crashes/Crash02_MelodicHouse.wav",
+    "dur_ms": 4000,
+    "peak": 0.862,
+    "rms": 0.059,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 59,
+  "voice": "ride",
+  "n": 5,
+  "samples": [
+   {
+    "file": "059_ride/059_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Kirei_Downbeat_Ride_TD.wav",
+    "dur_ms": 639,
+    "peak": 0.753,
+    "rms": 0.091,
+    "genre": "pop"
+   },
+   {
+    "file": "059_ride/059_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride01_MelodicHouse.wav",
+    "dur_ms": 260,
+    "peak": 0.77,
+    "rms": 0.088,
+    "genre": "electronic"
+   },
+   {
+    "file": "059_ride/059_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride04_MelodicHouse.wav",
+    "dur_ms": 890,
+    "peak": 0.949,
+    "rms": 0.076,
+    "genre": "electronic"
+   },
+   {
+    "file": "059_ride/059_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride05_MelodicHouse.wav",
+    "dur_ms": 1305,
+    "peak": 0.96,
+    "rms": 0.058,
+    "genre": "breakbeat"
+   },
+   {
+    "file": "059_ride/059_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Ride/Ride06_MelodicHouse.wav",
+    "dur_ms": 926,
+    "peak": 0.9,
+    "rms": 0.116,
+    "genre": "breakbeat"
+   }
+  ]
+ },
+ {
+  "note": 60,
+  "voice": "bongo",
+  "n": 5,
+  "samples": [
+   {
+    "file": "060_bongo/060_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Bongo/AcousticPerc_01_BB1_06.wav",
+    "dur_ms": 300,
+    "peak": 0.963,
+    "rms": 0.066,
+    "genre": "electronic"
+   },
+   {
+    "file": "060_bongo/060_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Bongo/Bongo01_JH.wav",
+    "dur_ms": 494,
+    "peak": 0.991,
+    "rms": 0.057,
+    "genre": "electronic"
+   },
+   {
+    "file": "060_bongo/060_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Bongo/Bongo02_JH.wav",
+    "dur_ms": 517,
+    "peak": 0.991,
+    "rms": 0.096,
+    "genre": "electronic"
+   },
+   {
+    "file": "060_bongo/060_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Bongo/Bongo03_JH.wav",
+    "dur_ms": 483,
+    "peak": 0.991,
+    "rms": 0.095,
+    "genre": "electronic"
+   },
+   {
+    "file": "060_bongo/060_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Bongo/Bongo04_JH.wav",
+    "dur_ms": 489,
+    "peak": 0.991,
+    "rms": 0.096,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 63,
+  "voice": "conga",
+  "n": 5,
+  "samples": [
+   {
+    "file": "063_conga/063_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga01_JH.wav",
+    "dur_ms": 197,
+    "peak": 0.991,
+    "rms": 0.087,
+    "genre": "electronic"
+   },
+   {
+    "file": "063_conga/063_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga02_JH.wav",
+    "dur_ms": 228,
+    "peak": 0.991,
+    "rms": 0.139,
+    "genre": "electronic"
+   },
+   {
+    "file": "063_conga/063_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga03_JH.wav",
+    "dur_ms": 344,
+    "peak": 0.991,
+    "rms": 0.182,
+    "genre": "electronic"
+   },
+   {
+    "file": "063_conga/063_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga04_JH.wav",
+    "dur_ms": 420,
+    "peak": 0.991,
+    "rms": 0.16,
+    "genre": "electronic"
+   },
+   {
+    "file": "063_conga/063_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga05_JH.wav",
+    "dur_ms": 90,
+    "peak": 0.969,
+    "rms": 0.224,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 64,
+  "voice": "conga",
+  "n": 5,
+  "samples": [
+   {
+    "file": "064_conga/064_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga01_JH.wav",
+    "dur_ms": 197,
+    "peak": 0.991,
+    "rms": 0.087,
+    "genre": "electronic"
+   },
+   {
+    "file": "064_conga/064_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga02_JH.wav",
+    "dur_ms": 228,
+    "peak": 0.991,
+    "rms": 0.139,
+    "genre": "electronic"
+   },
+   {
+    "file": "064_conga/064_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga03_JH.wav",
+    "dur_ms": 344,
+    "peak": 0.991,
+    "rms": 0.182,
+    "genre": "electronic"
+   },
+   {
+    "file": "064_conga/064_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga04_JH.wav",
+    "dur_ms": 420,
+    "peak": 0.991,
+    "rms": 0.16,
+    "genre": "electronic"
+   },
+   {
+    "file": "064_conga/064_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Conga/Conga05_JH.wav",
+    "dur_ms": 90,
+    "peak": 0.969,
+    "rms": 0.224,
+    "genre": "electronic"
+   }
+  ]
+ },
+ {
+  "note": 70,
+  "voice": "shaker",
+  "n": 5,
+  "samples": [
+   {
+    "file": "070_shaker/070_00.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/LoFi_Shaker03_SLV.wav",
+    "dur_ms": 318,
+    "peak": 0.956,
+    "rms": 0.123,
+    "genre": "electronic"
+   },
+   {
+    "file": "070_shaker/070_01.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/MS_Shaker_TD.wav",
+    "dur_ms": 67,
+    "peak": 0.94,
+    "rms": 0.164,
+    "genre": "electronic"
+   },
+   {
+    "file": "070_shaker/070_02.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker05_SLV.wav",
+    "dur_ms": 148,
+    "peak": 0.431,
+    "rms": 0.046,
+    "genre": "electronic"
+   },
+   {
+    "file": "070_shaker/070_03.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker10_LoFi.wav",
+    "dur_ms": 233,
+    "peak": 0.769,
+    "rms": 0.076,
+    "genre": "electronic"
+   },
+   {
+    "file": "070_shaker/070_04.wav",
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Shaker/Shaker1_LoFi.wav",
+    "dur_ms": 360,
+    "peak": 0.711,
+    "rms": 0.037,
+    "genre": "electronic"
+   }
+  ]
+ }
+]
