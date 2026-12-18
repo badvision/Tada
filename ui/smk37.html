@@ -119,6 +119,7 @@ const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], d
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
 let banks = {}, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
+const effBpm = () => bpm * (1 + (knobs[4] - 64) / 127 * 0.3);
 const held = new Set();
 const faders = new Array(8).fill(64), knobs = new Array(16).fill(64);
 const T = { arp:0, rep:0, scale:0, chord:0, fx:0, rec:0 };
@@ -176,7 +177,7 @@ function lcd() {
   g.fillStyle = '#7fe08a'; g.font = '26px monospace';
   const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
   const lines = lcdPage === 0
-    ? [(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, bpm + 'bpm', 'F:' + faders.slice(0,4).join(','), 'K:' + knobs.slice(0,4).join(',')]
+    ? [(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, Math.round(effBpm()) + 'bpm', 'F:' + faders.slice(0,4).join(','), 'K:' + knobs.slice(0,4).join(',')]
     : ['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 'OCT ' + (oct >= 0 ? '+' : '') + oct, 'PATCH ' + patchOff, 'FX ' + T.fx + ' ARP ' + T.arp];
   lines.forEach((t, i) => g.fillText(t, 8, 40 + i * 52));
 }
@@ -402,8 +403,7 @@ function schedule() {
   const bank = banks[STYLES[style]];
   const w = weights();
   const VOICES = ['kick','snare','chat','ohat','tom'];
-  const effBpm = bpm * (1 + (knobs[4] - 64) / 127 * 0.3);
-  const stepDur = 60 / effBpm / 4;
+  const stepDur = 60 / effBpm() / 4;
   const sw = knobs[0] / 127 * 0.5;
   const gMin = Math.round(60 - knobs[1] / 127 * 55);
   const iv = (knobs[3] + 64) / 128;
