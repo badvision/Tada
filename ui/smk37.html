@@ -187,7 +187,7 @@ function lcd() {
   const dots = Array.from({length: 16}, (_, i) => i === step ? '●' : '·').join('');
   const lines = lcdPage === 0
     ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 26], [Math.round(effBpm()) + 'bpm', 26],
-       ['B' + (bar + 1) + ' ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
+       ['B' + (bar % 16 + 1) + '/16 ' + (step + 1) + '/16 ' + dots, 14], ['F:' + faders.slice(0,4).join(','), 26], ['K:' + knobs.slice(0,4).join(','), 26]]
     : [['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 26], ['OCT ' + (oct >= 0 ? '+' : '') + oct, 26], ['PATCH ' + patchOff, 26], ['FX ' + T.fx + ' ARP ' + T.arp, 26]];
   lines.forEach(([t, f], i) => { g.font = f + 'px monospace'; g.fillText(t, 8, 36 + i * 44); });
 }
@@ -439,7 +439,8 @@ function schedule() {
       chordRoot = pendingChord.root; chordQual = pendingChord.qual; pendingChord = null; lcd();
     }
     const t = nextT + (step % 2 ? sw * stepDur : 0);
-     const scores = [0, 0, 0, 0, 0];
+    const p = bar % 16, grp = p >> 2;
+    const scores = [0, 0, 0, 0, 0];
      const rotK = knobs[5] / 127 * 3, r0 = Math.floor(rotK), rf = rotK - r0;
      const rollIdx = s => (s - r0 + 16) % 16;
      const rg = knobs[6] / 127 * 70;
@@ -469,12 +470,14 @@ function schedule() {
            for (let k = 0; k < 4; k++) { a2 += w[k] * bank.vecs[k][s2] * 127; a3 += w[k] * bank.vecs[k][s3] * 127; } }
          sc = (a2 * (1 - rf) + a3 * rf) >> 7;
        }
-       if (step >= 12) sc += rg;
-       scores[v] = Math.max(0, Math.min(127, sc));
+      if (step >= 12) sc += rg;
+      if (v === 3) sc += grp * 6;  /* later groups lift the open hat */
+      scores[v] = Math.max(0, Math.min(127, sc));
        if (scores[v] >= 95 || (scores[v] >= gMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
      }
-    accompStep(STYLES[style], step, bar, scores, gMin, stepDur, iv, t);
-    if (step === 15 && Math.random() < knobs[2] / 127) hit('tom', 100 * iv, nextT + stepDur / 2);
+    accompStep(STYLES[style], step, p, scores, gMin, stepDur, iv, t);
+    if (step === 15 && (p === 15 || (p % 8 === 7 && Math.random() < 0.5)) && Math.random() < knobs[2] / 127)
+      hit('tom', 100 * iv, nextT + stepDur / 2);
     step = (step + 1) % 16;
     if (step === 0) bar++;
     nextT += stepDur;

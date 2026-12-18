@@ -100,3 +100,12 @@ rolling/liquid (kick 1,7 + 16th tops), jump-up (off-beat hats), halftime
 (snare 9, quarter hats), amen (off-grid kicks 1,3,11,12 + 8th rides).
 F1–F4 morph the first four deltas; K8 selects the base pattern; K6 rolls the
 bar around the 4-ring lattice; K7 adds radial snare/tom energy in ring 3.
+
+## Two-level structure (2026-12-18)
+
+A bar (16 steps) is the *local* level: the fitted groove repeats every bar.
+The *global* level is a 16-bar phrase = 4 groups of 4 bars. Phrase position
+p = bar % 16 drives: fills at p == 15 (phrase end, plus half-probability at
+p % 8 == 7), open-hat lift +6/group in later groups, and accompStep's bar
+parity/turnaround logic now reads p, so bass pick-ups and chord comping vary
+across the four groups instead of every bar identically. LCD shows B<p+1>/16.
