@@ -53,6 +53,8 @@
   .bk { position:absolute; top:0; height:88px; background:#111; border:1px solid #000; border-radius:0 0 2px 2px; z-index:2; }
   .wk.on, .bk.on { background:#e8b23a; }
   .bk.on { background:#c98f1d; }
+  .kh { position:absolute; bottom:3px; left:50%; transform:translateX(-50%); font:9px system-ui; color:#9aa0a6; pointer-events:none; }
+  .bk .kh { bottom:4px; color:#8a8f96; }
   #hint { color:#788089; max-width:1000px; margin-top:10px; }
   kbd { background:#2e3236; border:1px solid #4a5057; border-radius:3px; padding:0 4px; }
 </style>
@@ -154,6 +156,7 @@ function buildUI() {
     d.innerHTML = '<i></i><span>FADER'+(i+1)+'</span><em class="tape">'+faderName(i)+'</em>';
     wheel(d, i, 'fader'); drag(d, i, 'fader'); fd.appendChild(d); });
   const keys = document.getElementById('keys');
+  const NOTE2KEY = {}; for (const [k, n] of Object.entries(KEYMAP)) NOTE2KEY[n] = NOTE2KEY[n] ? NOTE2KEY[n] + '/' + k : k;
   const whites = [0,2,4,5,7,9,11]; let wi = 0;
   const kw = keys.clientWidth / 22, bw = kw * 0.6;  /* 22 whites across 458mm => ~20.8mm white, ~12.5mm black */
   for (let k = 0; k < 37; k++) {
@@ -162,6 +165,7 @@ function buildUI() {
     d.style.width = (isW ? kw : bw) + 'px';
     d.style.left = (isW ? wi * kw : wi * kw - bw / 2) + 'px'; if (isW) wi++;
     d.dataset.note = n;
+    if (NOTE2KEY[n]) { const s = document.createElement('span'); s.className = 'kh'; s.textContent = NOTE2KEY[n]; d.appendChild(s); }
     d.onmousedown = e => { held.add(n); hitNote(n, e.shiftKey); flash(d); };
     d.onmouseup = () => held.delete(n);
     d.onmouseleave = () => held.delete(n);
