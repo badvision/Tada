@@ -58,7 +58,7 @@
 </style>
 </head>
 <body>
-<h1>Tada — SMK-37 style explorer · build 2026-12-18o</h1>
+<h1>Tada — SMK-37 style explorer · build 2026-12-18p</h1>
 <div id="chassis">
   <div id="top">
     <div>
@@ -94,9 +94,9 @@
   </div>
   <div id="keys"></div>
 </div>
-<p id="hint">
-  Keys: <kbd>z x c v b n m , .</kbd> = C2 D2 E2 F2 G2 A2 B2 C3 D3 ·
-  <kbd>q w e r t y u i o p</kbd> = C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 ·
+ <p id="hint">
+   Keys: <kbd>z s x d c v g b h n j m , l . ;</kbd> = C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2 C3 C#3 D3 D#3 ·
+   <kbd>q 2 w 3 e r 5 t 6 y 7 u i 9 o 0 p</kbd> = C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3 C4 C#4 D4 D#4 E4 ·
   mouse clicks keys/pads · hover knob/fader + wheel · wheels spring back ·
   SEQ PLAY or space starts the eigenrhythm sequencer; F1–F4 morph axes e1–e4 of the active style.
 </p>
@@ -112,8 +112,8 @@ const AXIS_NAMES = {
 };
 const PAD_VOICES = ['kick','snare','chat','ohat','tom','rim','clap','crash','ride','shaker','bongo','conga','kick','snare','chat','ohat'];
 const KNOB_NAMES = ['swing','ghost','fill','intensity','tempo','','',''];
-const KEYMAP = { z:36, x:38, c:40, v:41, b:43, n:45, m:47, ',':48, '.':50,
-                 q:48,w:50,e:52,r:53,t:55,y:57,u:59,i:60,o:62,p:64 };
+const KEYMAP = { z:36, s:37, x:38, d:39, c:40, v:41, g:42, b:43, h:44, n:45, j:46, m:47, ',':48, l:49, '.':50, ';':51,
+                 q:48, '2':49, w:50, '3':51, e:52, r:53, '5':54, t:55, '6':56, y:57, '7':58, u:59, i:60, '9':61, o:62, '0':63, p:64 };
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], dim:[0,3,6] };
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
