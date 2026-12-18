@@ -23,6 +23,9 @@ An eigenrhythm auto-accompaniment engine, inspired by the 1980s Casio PT-series 
 | **F1–F4** | Eigen-axis morphs of the active style (labels show what each axis is) |
 | **K1–K4** | Swing · ghost notes · fill probability · intensity |
 | **K5** | Fine tempo (±30% around the transport bpm) |
+| **K6** | Ring rotation: rolls the bar's groove around the 4-beat ring lattice (0–3 steps, crossfaded) |
+| **K7** | Radial fill gain: adds snare/tom energy in the last ring (bar end) |
+| **K8** | DnB core pattern: two-step · shuffle · rolling · jump-up · halftime · amen |
 | **OCT − / +** | Keyboard octave |
 | **TEMPO ±** | Coarse tempo (the panel's transport buttons) |
 | **ARP / NOTE REPEAT / SCALE / CHORD** | Arpeggiate · repeat · diatonic snapping · full triads |

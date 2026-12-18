@@ -91,3 +91,12 @@ Export script: `tools/export_eigenrhythms.py` (pending) emits `eigenrhythms.h`.
 2. GigaMIDI drums-only subset for unlabeled 80s/electro phrasing; LMD-clean for period pop.
 3. `export_eigenrhythms.py` + AC791N C header; on-device A/B vs fixed patterns.
 4. Validate axes perceptually: sweep F1–F4 at fixed μ, confirm each axis reads as its name.
+## DnB pattern-anchored bank (2026-12-18)
+
+Tempo-filtered SVD under-represents DnB's discrete identities, so `dnb` now uses
+`model/dnb-patterns.json` (gen: `tools/dnb_patterns.py`): base = two-step
+(kick 1,11 / snare 5,13 / 8th hats); deltas = ghost-shuffle (ghosts 3,8,10,16),
+rolling/liquid (kick 1,7 + 16th tops), jump-up (off-beat hats), halftime
+(snare 9, quarter hats), amen (off-grid kicks 1,3,11,12 + 8th rides).
+F1–F4 morph the first four deltas; K8 selects the base pattern; K6 rolls the
+bar around the 4-ring lattice; K7 adds radial snare/tom energy in ring 3.

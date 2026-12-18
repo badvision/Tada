@@ -113,13 +113,13 @@ const AXIS_NAMES = {
   dnb: ['backbeat+OH', 'tom fills', 'kick syncop', '16th hats'],
 };
 const PAD_VOICES = ['kick','snare','chat','ohat','tom','rim','clap','crash','ride','shaker','bongo','conga','kick','snare','chat','ohat'];
-const KNOB_NAMES = ['swing','ghost','fill','intensity','tempo','','',''];
+const KNOB_NAMES = ['swing','ghost','fill','intensity','tempo','rot','radfill','dnb pat'];
 const KEYMAP = { z:36, s:37, x:38, d:39, c:40, v:41, g:42, b:43, h:44, n:45, j:46, m:47, ',':48, l:49, '.':50, ';':51,
                  q:48, '2':49, w:50, '3':51, e:52, r:53, '5':54, t:55, '6':56, y:57, '7':58, u:59, i:60, '9':61, o:62, '0':63, p:64 };
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], dim:[0,3,6] };
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
-let banks = {}, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
+let banks = {}, dnbPats = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
 const effBpm = () => bpm * (1 + (knobs[4] - 64) / 127 * 0.3);
 const held = new Set();
@@ -129,6 +129,7 @@ const rr = {};
 
 async function boot() {
   banks = await (await fetch('../model/banks.json')).json();
+  dnbPats = await (await fetch('../model/dnb-patterns.json')).json();
   for (const v of ['kick','snare','chat','ohat','tom'])
     for (let i = 0; i < 5; i++) buf[v + i] = await load(v, voiceNote(v), i).catch(() => null);
   const INST = { bass0:'../kit/bass/juno_c2.wav', bass1:'../kit/bass/nrgb_c2.wav',
@@ -179,7 +180,8 @@ function lcd() {
   const c = document.getElementById('lcd'), g = c.getContext('2d');
   g.fillStyle = '#0c1a12'; g.fillRect(0, 0, 240, 240);
   g.fillStyle = '#7fe08a'; g.font = '26px monospace';
-  const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
+  const pat = STYLES[style] === 'dnb' && dnbPats ? ' ' + dnbPats.names[Math.round(knobs[7] / 127 * (dnbPats.names.length - 1))] : '';
+  const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + pat + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
   const lines = lcdPage === 0
     ? [(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, Math.round(effBpm()) + 'bpm', 'F:' + faders.slice(0,4).join(','), 'K:' + knobs.slice(0,4).join(',')]
     : ['STY ' + (style+1) + '/' + STYLES.length + ' ' + ch, 'OCT ' + (oct >= 0 ? '+' : '') + oct, 'PATCH ' + patchOff, 'FX ' + T.fx + ' ARP ' + T.arp];
@@ -422,6 +424,8 @@ function schedule() {
   const VOICES = ['kick','snare','chat','ohat','tom'];
   const stepDur = 60 / effBpm() / 4;
   const sw = knobs[0] / 127 * 0.5;
+  const rotK = knobs[5] / 127 * 3, r0 = Math.floor(rotK), rf = rotK - r0;
+  const roll = (a, k) => { const o = []; for (let v = 0; v < 5; v++) { const r = []; for (let s = 0; s < 16; s++) r.push(a[v][(s - k + 16) % 16]); o.push(r); } return o; };
   const gMin = Math.round(60 - knobs[1] / 127 * 55);
   const iv = (knobs[3] + 64) / 128;
   while (nextT < ctx.currentTime + 0.12) {
@@ -429,14 +433,40 @@ function schedule() {
       chordRoot = pendingChord.root; chordQual = pendingChord.qual; pendingChord = null; lcd();
     }
     const t = nextT + (step % 2 ? sw * stepDur : 0);
-    const scores = [0, 0, 0, 0, 0];
-    for (let v = 0; v < 5; v++) {
-      const idx = v * 16 + step;
-      let acc = Math.min(127, bank.mu[idx] * 127 * 2.5) << 7;
-      for (let k = 0; k < 4; k++) acc += w[k] * bank.vecs[k][idx] * 127;
-      scores[v] = Math.max(0, Math.min(127, acc >> 7));
-      if (scores[v] >= 95 || (scores[v] >= gMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
-    }
+     const scores = [0, 0, 0, 0, 0];
+     const rotK = knobs[5] / 127 * 3, r0 = Math.floor(rotK), rf = rotK - r0;
+     const rollIdx = s => (s - r0 + 16) % 16;
+     const rg = knobs[6] / 127 * 70;
+     for (let v = 0; v < 5; v++) {
+       const idx = v * 16 + step;
+       let acc;
+       if (STYLES[style] === 'dnb' && dnbPats) {
+         const bi = Math.round(knobs[7] / 127 * (dnbPats.names.length - 1));
+         const base = dnbPats.base, dnames = ['shuffle', 'rolling', 'jump-up', 'halftime'];
+         acc = base[v][step] << 7;
+         for (let k = 0; k < 4; k++) { const d = dnbPats.deltas[dnames[k]]; acc += w[k] * d[v][step] * 127; }
+       } else {
+         acc = Math.min(127, bank.mu[idx] * 127 * 2.5) << 7;
+         for (let k = 0; k < 4; k++) acc += w[k] * bank.vecs[k][idx] * 127;
+       }
+       let sc = acc >> 7;
+       if (r0 || rf) {
+         const s2 = v * 16 + rollIdx(step), s3 = v * 16 + rollIdx(step + 1);
+         let a2 = acc, a3 = acc;
+         if (STYLES[style] === 'dnb' && dnbPats) {
+           const bi = Math.round(knobs[7] / 127 * (dnbPats.names.length - 1));
+           const base = dnbPats.base, dnames = ['shuffle', 'rolling', 'jump-up', 'halftime'];
+           a2 = base[v][rollIdx(step)] << 7; a3 = base[v][rollIdx(step + 1)] << 7;
+           for (let k = 0; k < 4; k++) { const d = dnbPats.deltas[dnames[k]];
+             a2 += w[k] * d[v][rollIdx(step)] * 127; a3 += w[k] * d[v][rollIdx(step + 1)] * 127; }
+         } else { a2 = Math.min(127, bank.mu[s2] * 127 * 2.5) << 7; a3 = Math.min(127, bank.mu[s3] * 127 * 2.5) << 7;
+           for (let k = 0; k < 4; k++) { a2 += w[k] * bank.vecs[k][s2] * 127; a3 += w[k] * bank.vecs[k][s3] * 127; } }
+         sc = (a2 * (1 - rf) + a3 * rf) >> 7;
+       }
+       if (step >= 12) sc += rg;
+       scores[v] = Math.max(0, Math.min(127, sc));
+       if (scores[v] >= 95 || (scores[v] >= gMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
+     }
     accompStep(STYLES[style], step, bar, scores, gMin, stepDur, iv, t);
     if (step === 15 && Math.random() < knobs[2] / 127) hit('tom', 100 * iv, nextT + stepDur / 2);
     step = (step + 1) % 16;
