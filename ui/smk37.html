@@ -186,11 +186,11 @@ function lcd() {
   const pat = STYLES[style] === 'dnb' && dnbPats ? ' ' + dnbPats.names[Math.round(knobs[7] / 127 * (dnbPats.names.length - 1))] : '';
   const ch = NOTE_NAMES[chordRoot] + ' ' + chordQual + pat + (pendingChord ? '>' + NOTE_NAMES[pendingChord.root] + pendingChord.qual : '');
   const dots = [0,1,2,3].map(q => Array.from({length: 4}, (_, j) => (q * 4 + j) === uiStep ? '●' : '·').join('')).join(' ');
-  const pIdx = ((uiBar % 16) >> 2) + 1, bIdx = (uiBar % 4) + 1, qIdx = (uiStep >> 2) + 1, sIdx = String(uiStep + 1).padStart(2, '0');
+  const patIdx = (uiBar % 4) + 1, beatIdx = (uiStep >> 2) + 1, sIdx = String(uiStep + 1).padStart(2, '0');
   const lines = lcdPage === 0
     ? [[(running ? '>' : '#') + ' ' + STYLES[style] + ' ' + ch, 24, 32],
        [Math.round(effBpm()) + 'bpm', 24, 66],
-       ['P' + pIdx + '/4 B' + bIdx + '/4 Q' + qIdx + '/4 S' + sIdx + '/16', 14, 96],
+       ['Pat ' + patIdx + '/4 Beat ' + beatIdx + '/4 ' + sIdx + '/16', 14, 96],
        [dots, 15, 118],
        ['F:' + faders.slice(0,4).join(','), 24, 166],
        ['K:' + knobs.slice(0,4).join(','), 24, 210]]
