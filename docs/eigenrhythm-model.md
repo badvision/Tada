@@ -109,3 +109,12 @@ p = bar % 16 drives: fills at p == 15 (phrase end, plus half-probability at
 p % 8 == 7), open-hat lift +6/group in later groups, and accompStep's bar
 parity/turnaround logic now reads p, so bass pick-ups and chord comping vary
 across the four groups instead of every bar identically. LCD shows B<p+1>/16.
+
+## Theory-aware phrase corpus (2026-12-18)
+
+Lakh MIDI clean (CC BY 4.0, shallow clone at data/lakh) supplies song-length
+files with real harmony. tools/phrase_corpus.py groups bars into phrases at
+cadences (V->I, iv->I, VII->I bass root motion at bar boundaries), snapped to
+multiples of 4, and emits model/phrase-envelope.json: fill probability by
+phrase position and open-hat lift by group. The UI consumes it (fill prob and
+group lift) with the parametric constants as fallback when absent.

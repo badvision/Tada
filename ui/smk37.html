@@ -119,7 +119,7 @@ const KEYMAP = { z:36, s:37, x:38, d:39, c:40, v:41, g:42, b:43, h:44, n:45, j:4
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], dim:[0,3,6] };
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
-let banks = {}, dnbPats = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
+let banks = {}, dnbPats = null, env = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
 const effBpm = () => 50 + knobs[4] / 127 * 150;  /* 50-200bpm, all styles */
 const held = new Set();
@@ -132,6 +132,7 @@ const rr = {};
 async function boot() {
   banks = await (await fetch('../model/banks.json')).json();
   dnbPats = await (await fetch('../model/dnb-patterns.json')).json();
+  env = await (await fetch('../model/phrase-envelope.json')).json().catch(() => null);
   for (const v of ['kick','snare','chat','ohat','tom'])
     for (let i = 0; i < 5; i++) buf[v + i] = await load(v, voiceNote(v), i).catch(() => null);
   const INST = { bass0:'../kit/bass/juno_c2.wav', bass1:'../kit/bass/nrgb_c2.wav',
@@ -471,13 +472,13 @@ function schedule() {
          sc = (a2 * (1 - rf) + a3 * rf) >> 7;
        }
       if (step >= 12) sc += rg;
-      if (v === 3) sc += grp * 6;  /* later groups lift the open hat */
+      if (v === 3) sc += env ? env.lift_by_grp[grp] / Math.max(...env.lift_by_grp) * 12 : grp * 6;
       scores[v] = Math.max(0, Math.min(127, sc));
        if (scores[v] >= 95 || (scores[v] >= gMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
      }
     accompStep(STYLES[style], step, p, scores, gMin, stepDur, iv, t);
-    if (step === 15 && (p === 15 || (p % 8 === 7 && Math.random() < 0.5)) && Math.random() < knobs[2] / 127)
-      hit('tom', 100 * iv, nextT + stepDur / 2);
+    const fProb = env ? env.fill_by_pos[p] / Math.max(...env.fill_by_pos) : (p === 15 || p % 8 === 7 ? 0.7 : 0.15);
+    if (step === 15 && Math.random() < knobs[2] / 127 * fProb) hit('tom', 100 * iv, nextT + stepDur / 2);
     step = (step + 1) % 16;
     if (step === 0) bar++;
     nextT += stepDur;
