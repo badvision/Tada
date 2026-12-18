@@ -207,7 +207,7 @@ function wheelify(el, key) {
     const up = () => { removeEventListener('mousemove', move); removeEventListener('mouseup', up);
       const back = () => { v *= 0.8; place(); if (Math.abs(v) > 0.01) requestAnimationFrame(back); else { v = 0; place(); } };
       back(); };
-    const place = () => { el.firstChild.style.top = (60 + v * 60) + 'px'; };
+    const place = () => { el.firstChild.style.top = (60 + v * 60) + 'px'; bendApply(); };
     addEventListener('mousemove', move); addEventListener('mouseup', up); move(e);
   });
   el.dataset.key = key;
@@ -232,19 +232,32 @@ function chordNotes(root, qual) {
     return m;
   });
 }
+const voices = [];
+function bendApply() {
+  const bend = Math.pow(2, pitch * 2 / 12), cut = 200 + (mod + 1) / 2 * 7800;
+  for (const v of voices) {
+    v.src.playbackRate.setValueAtTime(v.rate * bend, ctx.currentTime);
+    v.filt.frequency.setValueAtTime(cut, ctx.currentTime);
+  }
+}
 function playSample(bkey, rootMidi, midi, vol, when, dur, fxOn) {
   const b = buf[bkey];
   if (!b) return;
   const t = when || ctx.currentTime;
   const s = ctx.createBufferSource(), g = ctx.createGain();
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass';
   s.buffer = b;
-  s.playbackRate.setValueAtTime(Math.pow(2, (midi - rootMidi) / 12), t);
+  const rate = Math.pow(2, (midi - rootMidi) / 12) * Math.pow(2, pitch * 2 / 12);
+  s.playbackRate.setValueAtTime(rate, t);
+  f.frequency.setValueAtTime(200 + (mod + 1) / 2 * 7800, t);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(vol, t + 0.006);
   g.gain.setValueAtTime(vol, t + Math.max(0.02, dur * 0.65));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  s.connect(g); g.connect(master);
+  s.connect(f); f.connect(g); g.connect(master);
   if (fxOn && T.fx) g.connect(dly);
+  const rec = { src: s, filt: f, rate };
+  voices.push(rec); s.onended = () => { const i = voices.indexOf(rec); if (i >= 0) voices.splice(i, 1); };
   s.start(t); s.stop(t + dur + 0.03);
 }
 function bassKey() {
