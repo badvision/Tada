@@ -119,7 +119,16 @@ const KEYMAP = { z:36, s:37, x:38, d:39, c:40, v:41, g:42, b:43, h:44, n:45, j:4
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], dim:[0,3,6] };
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
-let banks = {}, dnbPats = null, env = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0, beatFired = {};
+// First press sets key+mode; later single keys take diatonic quality from that scale.
+let keyPc = null, keyMode = 'maj';
+const MAJ_DEG = ['maj','min','min','maj','7','min','dim'];
+const MIN_DEG = ['min','dim','maj','min','min','maj','maj'];
+const scalePcs = () => (keyMode === 'min' ? [0,2,3,5,7,8,10] : [0,2,4,5,7,9,11]).map(d => ((keyPc ?? 0) + d) % 12);
+function scaleQual(pc) {
+  const i = scalePcs().indexOf(((pc % 12) + 12) % 12);
+  return i < 0 ? 'maj' : (keyMode === 'min' ? MIN_DEG : MAJ_DEG)[i];
+}
+let banks = {}, dnbPats = null, env = null, accompPats = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0, beatFired = {};
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
 const effBpm = () => 50 + knobs[4] / 127 * 150;  /* 50-200bpm, all styles */
 const held = new Set();
@@ -141,6 +150,7 @@ async function boot() {
   }
   dnbPats = await (await fetch('../model/dnb-patterns.json', { cache: 'no-store' })).json();
   env = await (await fetch('../model/phrase-envelope.json', { cache: 'no-store' })).json().catch(() => null);
+  accompPats = await (await fetch('../model/accomp-patterns.json', { cache: 'no-store' })).json().catch(() => null);
   for (const v of ['kick','snare','chat','ohat','tom','clap'])
     for (let i = 0; i < 5; i++) buf[v + i] = await load(v, voiceNote(v), i).catch(() => null);
   const INST = { bass0:'../kit/bass/juno_c2.wav', bass1:'../kit/bass/nrgb_c2.wav',
@@ -246,8 +256,8 @@ function flash(d) { d.classList.add('on','lit'); setTimeout(() => d.classList.re
 function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 function quant(n) {
   if (!T.scale) return n;
-  const pc = ((n % 12) + 12) % 12, maj = [0,2,4,5,7,9,11];
-  const near = maj.reduce((a, b) => Math.abs(b - pc) < Math.abs(a - pc) ? b : a);
+  const pc = ((n % 12) + 12) % 12;
+  const near = scalePcs().reduce((a, b) => Math.abs(b - pc) < Math.abs(a - pc) ? b : a);
   return n - pc + near;
 }
 function chordNotes(root, qual) {
@@ -295,12 +305,15 @@ function keysKey() {
   if (patchOff % 3 === 2 || st === 'blues') return buf.key2 ? 'key2' : 'key0';
   return 'key0';
 }
+// Measured sample fundamentals (MIDI) so repitching is dead on equal temperament
+const INST_ROOT = { bass0: 36.19, bass1: 37.01, key0: 59.96, key1: 60.06, key2: 48.01 };
 function playBass(midi, vel, when, dur) {
-  playSample(bassKey(), 36, midi, Math.min(0.8, vel / 127 * 0.7), when, dur, false);
+  const k = bassKey();
+  playSample(k, INST_ROOT[k] || 36, midi, Math.min(0.8, vel / 127 * 0.7), when, dur, false);
 }
 function playChord(midis, vel, when, dur) {
-  const v = Math.min(0.45, vel / 127 * 0.35);
-  midis.forEach(m => playSample(keysKey(), 48, m, v, when, dur, true));
+  const k = keysKey(), v = Math.min(0.45, vel / 127 * 0.35);
+  midis.forEach(m => playSample(k, INST_ROOT[k] || 48, m, v, when, dur, true));
 }
 function hitNote(n, shift) {
   ctx.resume();
@@ -313,9 +326,11 @@ function hitNote(n, shift) {
     nextR = ((r % 12) + 12) % 12;
     nextQ = ivs.has(3) && ivs.has(10) ? 'min7' : ivs.has(3) && ivs.has(6) ? 'dim'
           : ivs.has(3) ? 'min' : ivs.has(10) ? '7' : 'maj';
+    if (keyPc === null) { keyPc = nextR; keyMode = nextQ === 'min' || nextQ === 'dim' ? 'min' : 'maj'; }
   } else {
     nextR = ((q % 12) + 12) % 12;
-    nextQ = shift ? 'min' : (T.scale ? (DIATONIC[nextR] || 'maj') : 'maj');
+    if (keyPc === null) { keyPc = nextR; keyMode = shift ? 'min' : 'maj'; }
+    nextQ = shift ? 'min' : scaleQual(nextR);
   }
   if (running) {
     pendingChord = { root: nextR, qual: nextQ };
@@ -366,81 +381,78 @@ async function hit(v, vel, when) {
 
 /* --- sequencer --- */
 let step = 0, bar = 0, uiStep = 0, uiBar = 0, nextT = 0, timer = null;
-function chordVoicing(root, qual, inv, add9) {
-  const base = chordNotes(root, qual).slice();
-  for (let i = 0; i < (inv % base.length); i++) base.push(base.shift() + 12);
-  if (add9 && base.length < 4) base.push(base[0] + 14);
-  return base.map(m => (m > 72 ? m - 12 : m));
+let lastVoicing = null, lastVoicingKey = '';
+// Non-wrapping diatonic semitone offset from rootPc by degDelta scale steps
+function scaleOff(rootPc, degDelta) {
+  const raw = keyMode === 'min' ? [0,2,3,5,7,8,10] : [0,2,4,5,7,9,11];
+  const pcs = raw.map(d => ((keyPc ?? 0) + d) % 12);
+  const d0 = pcs.indexOf(((rootPc % 12) + 12) % 12);
+  if (d0 < 0) {
+    const ivs = CHORD_INT[chordQual] || CHORD_INT.maj;
+    const map = { 0:0, 1:2, 2:ivs[1], 4:ivs[2], 5:9, 6:(ivs[3] || 10), '-1':-2 };
+    return map[degDelta] ?? 0;
+  }
+  const total = d0 + degDelta;
+  const octShift = Math.floor(total / 7);
+  const idx = ((total % 7) + 7) % 7;
+  return (raw[idx] - raw[d0]) + octShift * 12;
+}
+// Voice-led close-position voicing in comping register [52..68]
+function chordVoicing(root, qual, add9) {
+  const k = root + ':' + qual + ':' + (add9 ? 1 : 0);
+  if (lastVoicing && lastVoicingKey === k) return lastVoicing;
+  const ivs = (CHORD_INT[qual] || CHORD_INT.maj).slice();
+  if (add9 && ivs.length < 4) ivs.push(scaleOff(root, 1) + 12);
+  const cands = [];
+  for (let oct = 3; oct <= 5; oct++) {
+    const base = ivs.map(x => oct * 12 + root + x);
+    for (let inv = 0; inv < base.length; inv++) {
+      const v = base.slice();
+      for (let i = 0; i < inv; i++) v.push(v.shift() + 12);
+      const avg = v.reduce((a, b) => a + b, 0) / v.length;
+      if (avg >= 53 && avg <= 67) cands.push(v);
+    }
+  }
+  const target = lastVoicing;
+  let best = cands[0] || ivs.map(x => 60 + root + x);
+  let bestCost = 1e9;
+  for (const c of cands) {
+    const cost = target
+      ? c.reduce((s, m, i) => s + Math.abs(m - target[Math.min(i, target.length - 1)]), 0)
+      : Math.abs(c.reduce((a, b) => a + b, 0) / c.length - 60);
+    if (cost < bestCost) { bestCost = cost; best = c; }
+  }
+  lastVoicing = best; lastVoicingKey = k;
+  return best;
 }
 function accompStep(st, step, bar, scores, gMin, stepDur, iv, t) {
-  const ivs = CHORD_INT[chordQual] || CHORD_INT.maj;
-  const third = ivs[1], fifth = ivs[2], sev = ivs[3] || 12;
-  const root = 36 + chordRoot;
-  // Style-accurate bassline
-  let bNote = null, bVel = Math.max(82, scores[0]), bDur = stepDur * 1.4;
-  if (st === 'blues') {
-    const walk = bar % 2 === 0 ? [0, third, fifth, 9] : [0, fifth, 10, 9];
-    if (step % 4 === 0) { bNote = root + walk[step >> 2]; bDur = stepDur * 2.2; }
-    else if (step === 3 && scores[0] >= gMin) { bNote = root + third - 1; bVel = 70; bDur = stepDur * 0.8; }
-    else if (step === 15 && bar % 2 === 1 && scores[0] >= gMin) { bNote = root + fifth - 1; bVel = 72; bDur = stepDur * 0.8; }
-  } else if (st === 'rock') {
-    if (step === 0 || step === 6 || step === 8 || step === 12) {
-      bNote = root + (step === 8 ? fifth : step === 12 && bar % 2 === 1 ? 10 : 0);
-      bDur = stepDur * 1.8;
-    } else if ((step === 10 || (bar % 2 === 1 && step === 14)) && scores[0] >= 50) {
-      bNote = root + fifth; bVel = 66; bDur = stepDur * 1.1;
-    }
-  } else if (st === 'ballad') {
-    if (step === 0) { bNote = root; bDur = stepDur * 3.8; }
-    else if (step === 8) { bNote = root + fifth; bDur = stepDur * 3.0; }
-    else if (bar % 2 === 1 && step === 14) { bNote = root + 12; bVel = 75; bDur = stepDur * 1.6; }
-  } else if (st === 'breakbeat') {
-    if (step === 0) bNote = root;
-    else if (step === 3 && (scores[0] >= gMin || scores[2] >= 55)) bNote = root + 12;
-    else if (step === 6) bNote = root + fifth;
-    else if (step === 10 && (scores[0] >= gMin || scores[1] >= 60)) bNote = root + third;
-    else if (step === 14 && bar % 2 === 1) bNote = root + sev;
-    bDur = stepDur * 1.05;
-  } else if (st === 'dnb') {
-    if (step === 0) { bNote = root; bDur = stepDur * 2.0; }
-    else if (step === 6) { bNote = root + 12; bDur = stepDur * 1.1; }
-    else if (step === 10) { bNote = root + fifth; bDur = stepDur * 1.1; }
-    else if (bar % 4 === 3 && (step === 12 || step === 14)) { bNote = root + (step === 12 ? fifth : 10); bDur = stepDur * 0.9; }
-    else if (step === 14 && scores[0] >= 70) { bNote = root + sev; bDur = stepDur * 0.9; }
-  } else { // pop
-    if (step === 0) bNote = root;
-    else if (step === 6 && scores[0] >= gMin) bNote = root + third;
-    else if (step === 8) bNote = root + fifth;
-    else if (step === 10 && scores[2] >= 55) bNote = root + 12;
-    else if (bar % 2 === 1 && step === 14) bNote = root + (bar % 4 === 3 ? sev : fifth);
-    bDur = stepDur * (step % 4 === 0 ? 1.8 : 1.0);
-  }
-  if (bNote != null) playBass(bNote, bVel * iv, t, bDur);
-
-  // Style-accurate chord comping & inversions
+  // Keep bass roots in G#1..G2 (32..43) so high keys don't sound thin
+  const root = (chordRoot >= 8 ? 24 : 36) + chordRoot;
   const add9 = (faders[1] > 72 || faders[3] > 72) && (bar % 2 === 1);
-  const v = chordVoicing(chordRoot, chordQual, bar + (step >= 8 ? 1 : 0), add9);
-  if (st === 'ballad') {
-    if (step === 0) playChord(v, 90 * iv, t, stepDur * 4.5);
-    else if (step === 4 || step === 8 || step === 12) playChord([v[(step >> 2) % v.length]], 65 * iv, t, stepDur * 2.0);
-    else if (bar % 2 === 1 && step === 14) playChord(v.slice(1), 60 * iv, t, stepDur * 1.5);
-  } else if (st === 'blues') {
-    if (step === 4 || step === 12) playChord(v, 88 * iv, t, stepDur * 1.5);
-    else if ((step === 6 || step === 14) && scores[3] >= 50) playChord(v.slice(1), 62 * iv, t, stepDur * 0.9);
-  } else if (st === 'rock') {
-    if (step === 0 || step === 6 || step === 12) playChord(v, 92 * iv, t, stepDur * 1.4);
-    else if (bar % 2 === 1 && step === 14) playChord(v.slice(0, 2), 78 * iv, t, stepDur * 1.0);
-  } else if (st === 'breakbeat') {
-    if (step === 0 || step === 6 || step === 10) playChord(step === 0 ? v : v.slice(1), 85 * iv, t, stepDur * 1.05);
-    else if (step === 12 && scores[1] >= 80) playChord(v, 75 * iv, t, stepDur * 0.9);
-  } else if (st === 'dnb') {
-    if (step === 0 && bar % 2 === 0) playChord(v, 82 * iv, t, stepDur * 5.5);
-    else if ((step === 6 || step === 14) && (scores[1] >= 65 || scores[3] >= 60)) playChord(v.slice(1), 68 * iv, t, stepDur * 1.0);
-  } else { // pop
-    if (step === 4 || step === 12) playChord(v, 85 * iv, t, stepDur * 1.3);
-    else if ((step === 2 || step === 10 || (bar % 2 === 1 && step === 14)) && scores[2] >= 50)
-      playChord(v.slice(1), 64 * iv, t, stepDur * 0.9);
+  const v = chordVoicing(chordRoot, chordQual, add9);
+  const ap = accompPats && accompPats[st];
+  if (ap && ap.bass && ap.bass.length && ap.comp && ap.comp.length) {
+    const s32 = (bar % 2) * 16 + step;
+    const bIdx = (patchOff + (faders[0] > 84 ? 1 : faders[0] < 44 ? 2 : 0)) % ap.bass.length;
+    const cIdx = (patchOff + (faders[1] > 84 ? 1 : faders[1] < 44 ? 2 : 0)) % ap.comp.length;
+    const bh = ap.bass[bIdx].steps[s32];
+    if (bh) {
+      const [vel, deg, dur] = bh;
+      const m = root + scaleOff(chordRoot, deg);
+      playBass(m < 28 ? m + 12 : m, vel * (step === 0 ? 0.96 : 0.80) * iv, t, Math.min(dur, 4.5) * stepDur);
+    }
+    const ch = ap.comp[cIdx].steps[s32];
+    if (ch) {
+      const [vel, kind, dur] = ch;
+      const notes = kind === 1 ? v : kind === 2 ? (v.length > 1 ? v.slice(1) : v) : [v[(bar + step) % v.length]];
+      playChord(notes, vel * 0.86 * iv, t, Math.min(dur, 4.5) * stepDur);
+    }
+    return;
   }
+  // Minimal fallback if accomp-patterns.json is absent
+  if (step === 0) playBass(root, 92 * iv, t, stepDur * 2.0);
+  else if (step === 8) playBass(root + scaleOff(chordRoot, 4), 76 * iv, t, stepDur * 1.8);
+  if (step === 4 || step === 12) playChord(v, 82 * iv, t, stepDur * 1.4);
 }
 function weights() { return [0,1,2,3].map(k => (faders[k] - 64) * 4); }
 function schedule() {
