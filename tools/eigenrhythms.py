@@ -15,14 +15,15 @@ from pathlib import Path
 import numpy as np
 import pretty_midi
 
-# Canonical voices per guide §2: kick, snare/clap/rim, closed hat/shaker, open hat/cymbal, toms/latin
+# Canonical voices: kick, snare/rim, clap, closed hat/shaker, open hat/cymbal, toms/latin
 VOICE_MAP = {}
 for n in (35, 36): VOICE_MAP[n] = 0
-for n in (37, 38, 39, 40): VOICE_MAP[n] = 1
+for n in (37, 38, 40): VOICE_MAP[n] = 1
+VOICE_MAP[39] = 5
 for n in (42, 44, 54, 69, 70, 82): VOICE_MAP[n] = 2
 for n in (46, 49, 51, 52, 53, 55, 57, 59): VOICE_MAP[n] = 3
 for n in (41, 43, 45, 47, 48, 50, 60, 61, 62, 63, 64, 65, 66, 67, 68): VOICE_MAP[n] = 4
-V = 5
+V = 6
 STEPS = 16
 
 def bars_from_midi(path):

@@ -8,7 +8,7 @@ Usage: dnb_patterns.py > model/dnb-patterns.json
 import json
 import numpy as np
 
-V, S = 5, 16
+V, S = 6, 16
 K, SN, CH, OH, PE = 0, 1, 2, 3, 4
 
 def mat(kicks=(), snares=(), hats=(), ghosts=(), rides=(), oh=()):

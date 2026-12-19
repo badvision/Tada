@@ -119,7 +119,7 @@ const KEYMAP = { z:36, s:37, x:38, d:39, c:40, v:41, g:42, b:43, h:44, n:45, j:4
 const NOTE_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const CHORD_INT = { maj:[0,4,7], min:[0,3,7], '7':[0,4,7,10], min7:[0,3,7,10], dim:[0,3,6] };
 const DIATONIC = { 0:'maj', 2:'min', 4:'min', 5:'maj', 7:'7', 9:'min', 11:'dim' };
-let banks = {}, dnbPats = null, env = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0;
+let banks = {}, dnbPats = null, env = null, style = 0, bpm = 120, running = false, oct = 0, lcdPage = 0, patchOff = 0, beatFired = {};
 let chordRoot = 0, chordQual = 'maj', pendingChord = null;
 const effBpm = () => 50 + knobs[4] / 127 * 150;  /* 50-200bpm, all styles */
 const held = new Set();
@@ -133,15 +133,15 @@ async function boot() {
   banks = await (await fetch('../model/banks.json', { cache: 'no-store' })).json();
   for (const b of Object.values(banks)) {
     if (!b || !b.mu) continue;
-    const rows = b.pat_mu || [b.mu];
-    b._vScale = [0,1,2,3,4].map(v => {
+    const rows = [b.mu, ...(b.pat_mu || [])];
+    b._vScale = [0,1,2,3,4,5].map(v => {
       const mx = Math.max(...rows.map(r => Math.max(...r.slice(v * 16, (v + 1) * 16))));
-      return mx > 0.05 ? Math.min(4.0, 105 / Math.max(mx * 127, 1)) : 1.5;
+      return mx > 0 ? 105 / (mx * 127) : 1.5;
     });
   }
   dnbPats = await (await fetch('../model/dnb-patterns.json', { cache: 'no-store' })).json();
   env = await (await fetch('../model/phrase-envelope.json', { cache: 'no-store' })).json().catch(() => null);
-  for (const v of ['kick','snare','chat','ohat','tom'])
+  for (const v of ['kick','snare','chat','ohat','tom','clap'])
     for (let i = 0; i < 5; i++) buf[v + i] = await load(v, voiceNote(v), i).catch(() => null);
   const INST = { bass0:'../kit/bass/juno_c2.wav', bass1:'../kit/bass/nrgb_c2.wav',
                  key0:'../kit/keys/tine_c3.wav', key1:'../kit/keys/studio_c3.wav', key2:'../kit/keys/organ_c3.wav' };
@@ -446,24 +446,25 @@ function weights() { return [0,1,2,3].map(k => (faders[k] - 64) * 4); }
 function schedule() {
   const bank = banks[STYLES[style]];
   const w = weights();
-  const VOICES = ['kick','snare','chat','ohat','tom'];
+  const VOICES = ['kick','snare','chat','ohat','tom','clap'];
   const stepDur = 60 / effBpm() / 4;
-  const sw = knobs[0] / 127 * 0.5;
+  const sw = knobs[0] / 127 * (STYLES[style] === 'blues' ? 0.66 : 0.5);  /* blues = triplet shuffle */
   const rotK = knobs[5] / 127 * 3, r0 = Math.floor(rotK), rf = rotK - r0;
-  const roll = (a, k) => { const o = []; for (let v = 0; v < 5; v++) { const r = []; for (let s = 0; s < 16; s++) r.push(a[v][(s - k + 16) % 16]); o.push(r); } return o; };
+  const roll = (a, k) => { const o = []; for (let v = 0; v < 6; v++) { const r = []; for (let s = 0; s < 16; s++) r.push(a[v][(s - k + 16) % 16]); o.push(r); } return o; };
   const gMin = Math.round(60 - knobs[1] / 127 * 55);
   const iv = (knobs[3] + 64) / 128;
   while (nextT < ctx.currentTime + 0.12) {
     if (step % 4 === 0 && pendingChord) {
       chordRoot = pendingChord.root; chordQual = pendingChord.qual; pendingChord = null; lcd();
     }
-    const t = nextT + (step % 2 ? sw * stepDur : 0);
+    if (step % 4 === 0) beatFired = {};
+    const t = nextT + (step % 4 === 2 ? sw * stepDur : 0);
     const patBar = bar % 4, seqPat = (bar >> 2) % 4;
-    const scores = [0, 0, 0, 0, 0];
+    const scores = [0, 0, 0, 0, 0, 0];
      const rotK = knobs[5] / 127 * 3, r0 = Math.floor(rotK), rf = rotK - r0;
      const rollIdx = s => (s - r0 + 16) % 16;
      const rg = knobs[6] / 127 * 70;
-     for (let v = 0; v < 5; v++) {
+     for (let v = 0; v < 6; v++) {
        const idx = v * 16 + step;
        let acc;
        if (STYLES[style] === 'dnb' && dnbPats) {
@@ -476,7 +477,7 @@ function schedule() {
            acc += (faders[k] - 64) * 1.5 * d[v][step] + w[k] * 0.65 * vecRows[k][idx] * 127;
          }
        } else {
-         const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
+        const muRow = v === 5 ? bank.mu : (bank.pat_mu ? bank.pat_mu[patBar] : bank.mu);
          const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
          const ms = bank._vScale ? bank._vScale[v] : 1.6;
          acc = Math.min(127, muRow[idx] * 127 * ms) << 7;
@@ -499,7 +500,7 @@ function schedule() {
              a3 += (faders[k] - 64) * 1.5 * d[v][sB] + w[k] * 0.65 * vecRows[k][v * 16 + sB] * 127;
            }
          } else {
-           const muRow = bank.pat_mu ? bank.pat_mu[patBar] : bank.mu;
+          const muRow = v === 5 ? bank.mu : (bank.pat_mu ? bank.pat_mu[patBar] : bank.mu);
            const vecRows = bank.pat_vecs ? bank.pat_vecs.map(pv => pv[patBar]) : bank.vecs;
            const ms = bank._vScale ? bank._vScale[v] : 1.6;
            a2 = Math.min(127, muRow[s2] * 127 * ms) << 7; a3 = Math.min(127, muRow[s3] * 127 * ms) << 7;
@@ -510,12 +511,20 @@ function schedule() {
       if (step >= 12) sc += rg;
       if (v === 3) sc += (env && env.lift_by_bar ? env.lift_by_bar[patBar] / Math.max(...env.lift_by_bar) * 8 : 0) + seqPat * 4;
       scores[v] = Math.max(0, Math.min(127, sc));
+      if (STYLES[style] === 'breakbeat' && v === 2) scores[2] = ((patBar === 1 || patBar === 3) && step >= 12) ? 0 : 127;
       const vMin = v === 0 ? Math.max(gMin, 42) : gMin;
-      if (scores[v] >= 95 || (scores[v] >= vMin && Math.random() * 127 < scores[v])) hit(VOICES[v], scores[v] * iv, t);
+      const sg = v === 1 && step === 8 ? 0.2 : 1;  /* snare-on-3: data has 27% bars; default prob .1 */
+      if ((v === 2 || v === 3 || !beatFired[v]) && (scores[v] >= 95 || (scores[v] >= vMin && Math.random() * 127 < scores[v] * sg))) { beatFired[v] = 1; hit(VOICES[v], scores[v] * iv, t); }
      }
     accompStep(STYLES[style], step, bar % 16, scores, gMin, stepDur, iv, t);
     const fProb = (env && env.fill_by_bar ? env.fill_by_bar[patBar] / Math.max(...env.fill_by_bar) : (patBar === 3 ? 0.7 : 0.15)) * (seqPat === 3 && patBar === 3 ? 1.0 : 0.65);
-    if (step === 15 && Math.random() < knobs[2] / 127 * fProb) hit('tom', 100 * iv, nextT + stepDur / 2);
+    if (step === 15 && STYLES[style] !== 'breakbeat' && STYLES[style] !== 'dnb' && !beatFired[4] && Math.random() < knobs[2] / 127 * fProb) { beatFired[4] = 1; hit('tom', 100 * iv, nextT + stepDur / 2); }
+    if ((STYLES[style] === 'breakbeat' || STYLES[style] === 'dnb') && step >= 12) {
+      const brk = patBar === 1 ? [0.25, 0.15, 0.75, 0.25] : patBar === 3 ? [0.5, 0.25, 0.75, 1.0] : null;
+      const dnb = patBar === 1 ? [0.3, 0.2, 0.7, 0.3] : patBar === 3 ? [0.6, 0.3, 0.8, 1.0] : null;
+      const pct = STYLES[style] === 'dnb' ? dnb : brk;
+      if (pct && Math.random() < pct[step - 12] * knobs[2] / 127 * fProb) hit('snare', 100 * iv, t);
+    }
     const curStep = step, curBar = bar, delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
     setTimeout(() => { if (!running) return; uiStep = curStep; uiBar = curBar; lcd(); }, delayMs);
     step = (step + 1) % 16;

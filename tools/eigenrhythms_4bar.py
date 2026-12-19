@@ -108,9 +108,10 @@ def main():
         b = banks[genre]
         b['n_patterns'] = int(len(X))
         b['pat_var_explained'] = [round(float(v), 4) for v in var[:6]]
-        b['pat_mu'] = [[round(float(x), 4) for x in mu[i*80:(i+1)*80]] for i in range(PAT_BARS)]
+        D = V * STEPS
+        b['pat_mu'] = [[round(float(x), 4) for x in mu[i*D:(i+1)*D]] for i in range(PAT_BARS)]
         b['pat_vecs'] = [
-            [[round(float(x), 4) for x in vecs[k][i*80:(i+1)*80]] for i in range(PAT_BARS)]
+            [[round(float(x), 4) for x in vecs[k][i*D:(i+1)*D]] for i in range(PAT_BARS)]
             for k in range(6)
         ]
         print(f'{genre}: {len(X)} 4-bar patterns from {len(ps)} files, var[:4]={b["pat_var_explained"][:4]}')

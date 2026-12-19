@@ -25,7 +25,7 @@ Shanties/drinking songs: **gap** — no drum+chord corpus exists. Plan: Mudcat/N
 
 ## 2. Pipeline (implements guide §§2–4)
 
-GM channel-10 notes → 5 canonical voices (kick/snare/chat/ohat/toms) → beat-relative 16th grid,
+GM channel-10 notes → 6 canonical voices (kick/snare/clap/chat/ohat/toms; clap = GM 39 split out of the snare family) → beat-relative 16th grid,
 4/4 only, max-velocity pooling per (voice, step), bars with <3 hits pruned → column mean μ →
 economy SVD → top-6 eigenrhythms, sign-aligned (max-|elem| > 0) → int8 Q1.7 (×127).
 Micro-timing channel T[v,s] ∈ [−0.5,0.5] retained for the swing/humanize DOF.
@@ -81,8 +81,8 @@ Reconstruction per 16th step (guide §4, Q8.7):
 
 ## 6. Firmware export
 
-Banks are 5 voices × 16 steps = 80 dims: μ + 6 vecs = 560 bytes int8 per genre (guide's 448 B
-figure assumed 4 voices). 8 genre banks ≈ 4.5 KiB — fits 1 MiB flash with room for chord tables.
+Banks are 6 voices × 16 steps = 96 dims: μ + 6 vecs = 672 bytes int8 per genre (guide's 448 B
+figure assumed 4 voices). 6 genre banks ≈ 4 KiB — fits 1 MiB flash with room for chord tables.
 Export script: `tools/export_eigenrhythms.py` (pending) emits `eigenrhythms.h`.
 
 ## 7. Next steps

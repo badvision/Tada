@@ -19,8 +19,8 @@ KIT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'kit'
 # GM percussion map, note order; voice = guide §2 canonical voice id
 MAP = [
     (35, 'kick', 'Kick', (0.02, 1.2)), (36, 'kick', 'Kick', (0.02, 1.2)),
-    (37, 'rim', 'Rim', (0.01, 0.5)), (38, 'snare', 'Snare', (0.02, 1.2)),
-    (39, 'clap', 'Clap and Snap', (0.02, 0.8)), (40, 'snare', 'Snare', (0.02, 1.2)),
+    (37, 'rim', 'Rim', (0.01, 0.5)), (38, 'snare', 'Snare/Medium', (0.02, 1.2)),
+    (39, 'clap', 'Clap and Snap', (0.02, 0.8)), (40, 'snare', 'Snare/Medium', (0.02, 1.2)),
     (41, 'tom', 'Tom', (0.05, 1.5)), (42, 'chat', 'HiHat', (0.01, 0.35)),
     (43, 'tom', 'Tom', (0.05, 1.5)), (44, 'chat', 'HiHat', (0.01, 0.35)),
     (45, 'tom', 'Tom', (0.05, 1.5)), (46, 'ohat', 'HiHat', (0.2, 2.0)),
@@ -32,6 +32,11 @@ MAP = [
     (64, 'conga', 'Conga', (0.03, 1.0)), (70, 'shaker', 'Shaker', (0.02, 0.6)),
 ]
 NA = 5  # alternates per note
+# Explicit picks (relative to folder) placed first; family spread fills the rest.
+PICKS = {38: ['Snare03_MelodicHouse.wav', 'MS_Snare_TD.wav', 'Snare_02_JCO.wav'],
+         39: ['Clap10_MelodicHouse.wav', 'Clap_124_A#_PH5.wav', 'Clap_124_D#_PH1.wav']}
+# Substring filters applied before selection (drop fuzzy families).
+DROP = {39: ('_JH',)}
 
 GENRES = ['pop', 'rock', 'blues', 'ballad', 'breakbeat', 'dnb', 'shanties', 'jazz', 'latin', 'electronic']
 
@@ -60,8 +65,15 @@ def main():
                 continue
             if dlo <= dur <= dhi and peak < 0.995 and rms > 0.03:
                 cands.append((p, dur, peak, rms))
+        if note in DROP:
+            cands = [c for c in cands if not any(d in c[0].name for d in DROP[note])]
         # spread alternates across timbral families (source tag in filename)
         picks, seen = [], set()
+        for name in PICKS.get(note, ()):
+            for p, dur, peak, rms in cands:
+                if p.name == name:
+                    picks.append((p, dur, peak, rms))
+                    seen.add(p.name.split('_')[0])
         for p, dur, peak, rms in cands:
             tag = p.name.split('_')[0]
             if tag in seen:

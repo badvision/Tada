@@ -147,42 +147,42 @@
   "samples": [
    {
     "file": "038_snare/038_00.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Drill_Snare_01_DDnT.wav",
-    "dur_ms": 98,
-    "peak": 0.922,
-    "rms": 0.226,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Snare03_MelodicHouse.wav",
+    "dur_ms": 571,
+    "peak": 0.963,
+    "rms": 0.123,
     "genre": "electronic"
    },
    {
     "file": "038_snare/038_01.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Flight_Glitch_SD_TD.wav",
-    "dur_ms": 108,
-    "peak": 0.731,
-    "rms": 0.108,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/MS_Snare_TD.wav",
+    "dur_ms": 263,
+    "peak": 0.984,
+    "rms": 0.112,
     "genre": "electronic"
    },
    {
     "file": "038_snare/038_02.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/HiHat05_JH.wav",
-    "dur_ms": 130,
-    "peak": 0.935,
-    "rms": 0.175,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Snare_02_JCO.wav",
+    "dur_ms": 699,
+    "peak": 0.932,
+    "rms": 0.069,
     "genre": "electronic"
    },
    {
     "file": "038_snare/038_03.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Kirei_Downbeat_SD_TD.wav",
-    "dur_ms": 168,
-    "peak": 0.974,
-    "rms": 0.136,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Drill_CounterSnare_05_C_DDnT.wav",
+    "dur_ms": 417,
+    "peak": 0.946,
+    "rms": 0.077,
     "genre": "electronic"
    },
    {
     "file": "038_snare/038_04.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Skyline_Glitch_Snare_TD.wav",
-    "dur_ms": 31,
-    "peak": 0.991,
-    "rms": 0.174,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Kirei_Glitch_Snare_TD.wav",
+    "dur_ms": 212,
+    "peak": 0.939,
+    "rms": 0.13,
     "genre": "electronic"
    }
   ]
@@ -194,42 +194,42 @@
   "samples": [
    {
     "file": "039_clap/039_00.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap01_JH.wav",
-    "dur_ms": 105,
-    "peak": 0.526,
-    "rms": 0.073,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap10_MelodicHouse.wav",
+    "dur_ms": 351,
+    "peak": 0.973,
+    "rms": 0.123,
     "genre": "electronic"
    },
    {
     "file": "039_clap/039_01.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap02_JH.wav",
-    "dur_ms": 122,
-    "peak": 0.502,
-    "rms": 0.065,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap_124_A#_PH5.wav",
+    "dur_ms": 242,
+    "peak": 0.576,
+    "rms": 0.069,
     "genre": "electronic"
    },
    {
     "file": "039_clap/039_02.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap03_MelodicHouse.wav",
-    "dur_ms": 226,
-    "peak": 0.788,
-    "rms": 0.105,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap_124_D#_PH1.wav",
+    "dur_ms": 242,
+    "peak": 0.624,
+    "rms": 0.098,
     "genre": "electronic"
    },
    {
     "file": "039_clap/039_03.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap04_JH.wav",
-    "dur_ms": 112,
-    "peak": 0.792,
-    "rms": 0.099,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap01_MelodicHouse.wav",
+    "dur_ms": 337,
+    "peak": 0.97,
+    "rms": 0.093,
     "genre": "electronic"
    },
    {
     "file": "039_clap/039_04.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap08_MelodicHouse.wav",
-    "dur_ms": 548,
-    "peak": 0.973,
-    "rms": 0.113,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Clap and Snap/Clap03_MelodicHouse.wav",
+    "dur_ms": 226,
+    "peak": 0.788,
+    "rms": 0.105,
     "genre": "electronic"
    }
   ]
@@ -241,42 +241,42 @@
   "samples": [
    {
     "file": "040_snare/040_00.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Drill_Snare_01_DDnT.wav",
-    "dur_ms": 98,
-    "peak": 0.922,
-    "rms": 0.226,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Drill_CounterSnare_05_C_DDnT.wav",
+    "dur_ms": 417,
+    "peak": 0.946,
+    "rms": 0.077,
     "genre": "electronic"
    },
    {
     "file": "040_snare/040_01.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Flight_Glitch_SD_TD.wav",
-    "dur_ms": 108,
-    "peak": 0.731,
-    "rms": 0.108,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/Kirei_Glitch_Snare_TD.wav",
+    "dur_ms": 212,
+    "peak": 0.939,
+    "rms": 0.13,
     "genre": "electronic"
    },
    {
     "file": "040_snare/040_02.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/HiHat05_JH.wav",
-    "dur_ms": 130,
-    "peak": 0.935,
-    "rms": 0.175,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/MS_Snare_TD.wav",
+    "dur_ms": 263,
+    "peak": 0.984,
+    "rms": 0.112,
     "genre": "electronic"
    },
    {
     "file": "040_snare/040_03.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Kirei_Downbeat_SD_TD.wav",
-    "dur_ms": 168,
-    "peak": 0.974,
-    "rms": 0.136,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/SD_BlipHop_SD_TD.wav",
+    "dur_ms": 395,
+    "peak": 0.957,
+    "rms": 0.101,
     "genre": "electronic"
    },
    {
     "file": "040_snare/040_04.wav",
-    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Extra Short/Skyline_Glitch_Snare_TD.wav",
-    "dur_ms": 31,
+    "src": "/Users/brobert/Desktop/MPC-SD/Samples/Percussion/Snare/Medium/SK_LoFiSD_TD.wav",
+    "dur_ms": 425,
     "peak": 0.991,
-    "rms": 0.174,
+    "rms": 0.111,
     "genre": "electronic"
    }
   ]
